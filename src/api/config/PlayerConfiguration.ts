@@ -60,8 +60,9 @@ export interface PlayerConfiguration {
    * The native audio session mode to apply before creating the player.
    *
    * @remarks
-   * The audio session is shared by all players in the app. An explicit mode in
-   * `backgroundAudioConfiguration` can override this value after creation.
+   * The audio session is shared by all players in the app. For backward compatibility,
+   * the deprecated `BackgroundAudioConfiguration.audioSessionMode` still overrides
+   * this value when set after player creation.
    *
    * @defaultValue `AudioSessionMode.MOVIE_PLAYBACK`
    * @platform ios
