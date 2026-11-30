@@ -37,7 +37,10 @@ class ReactTHEOplayerView(private val reactContext: ThemedReactContext) :
   var isInitialized: Boolean = false
     private set
   private var config: PlayerConfigAdapter? = null
-  private val tapDetector = PlayerViewTapDetector(ViewConfiguration.get(reactContext).scaledTouchSlop.toFloat())
+  private val tapDetector = PlayerViewTapDetector(
+    ViewConfiguration.get(reactContext).scaledTouchSlop.toFloat(),
+    ViewConfiguration.getLongPressTimeout().toLong()
+  )
 
   /** Native source-specific Ads adapter and event sink. Use [player]'s Ads API for integration-owned state. */
   val adsApi: AdsApiWrapper
@@ -142,7 +145,7 @@ class ReactTHEOplayerView(private val reactContext: ThemedReactContext) :
    */
   override fun dispatchTouchEvent(event: MotionEvent): Boolean {
     val handled = super.dispatchTouchEvent(event)
-    if (tapDetector.onTouchEvent(event.actionMasked, event.x, event.y)) {
+    if (tapDetector.onTouchEvent(event.actionMasked, event.x, event.y, event.eventTime)) {
       eventEmitter.emitViewTap()
     }
     return handled || event.actionMasked == MotionEvent.ACTION_DOWN
