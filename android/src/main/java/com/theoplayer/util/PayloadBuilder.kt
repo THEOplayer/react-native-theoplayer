@@ -3,6 +3,7 @@ package com.theoplayer.util
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.WritableArray
 import com.facebook.react.bridge.WritableMap
+import com.theoplayer.android.api.contentprotection.KeySystemId
 import com.theoplayer.android.api.player.PresentationMode
 import com.theoplayer.android.api.player.ReadyState
 import com.theoplayer.android.api.player.track.mediatrack.MediaTrack
@@ -15,6 +16,7 @@ import com.theoplayer.android.api.player.track.texttrack.TextTrackList
 import com.theoplayer.android.api.player.track.texttrack.cue.TextTrackCue
 import com.theoplayer.android.api.source.SourceDescription
 import com.theoplayer.android.api.timerange.TimeRanges
+import com.theoplayer.drm.KeySystemAdapter
 import com.theoplayer.presentation.PresentationModeChangeContext
 import com.theoplayer.presentation.PresentationModeChangePipContext
 import com.theoplayer.track.MediaTrackType
@@ -43,6 +45,7 @@ private const val EVENT_PROP_SELECTED_VIDEO_TRACK = "selectedVideoTrack"
 private const val EVENT_PROP_ERROR = "error"
 private const val EVENT_PROP_ERROR_CODE = "errorCode"
 private const val EVENT_PROP_ERROR_MESSAGE = "errorMessage"
+private const val EVENT_PROP_KEY_SYSTEM = "keySystem"
 private const val EVENT_PROP_RATE = "playbackRate"
 private const val EVENT_PROP_READYSTATE = "readyState"
 private const val EVENT_PROP_RETRYCOUNT = "retryCount"
@@ -160,11 +163,16 @@ class PayloadBuilder {
     payload.putMap(EVENT_PROP_ERROR, error)
   }
 
-  fun error(code: String, message: String?) = apply {
+  fun error(code: String, message: String?, keySystem: KeySystemId? = null) = apply {
     val error = Arguments.createMap()
     error.putString(EVENT_PROP_ERROR_CODE, code)
     error.putString(EVENT_PROP_ERROR_MESSAGE, message ?: "")
+    keySystem?.let { error.putString(EVENT_PROP_KEY_SYSTEM, KeySystemAdapter.toString(it)) }
     payload.putMap(EVENT_PROP_ERROR, error)
+  }
+
+  fun keySystem(keySystem: KeySystemId?) = apply {
+    keySystem?.let { payload.putString(EVENT_PROP_KEY_SYSTEM, KeySystemAdapter.toString(it)) }
   }
 
   fun readyState(readyState: ReadyState) = apply {

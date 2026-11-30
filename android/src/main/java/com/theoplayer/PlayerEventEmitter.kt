@@ -258,7 +258,7 @@ class PlayerEventEmitter internal constructor(
     playerListeners[PlayerEventTypes.CONTENTPROTECTIONERROR] =
       EventListener { event: ContentProtectionErrorEvent -> onContentProtectionError(event) }
     playerListeners[PlayerEventTypes.CONTENTPROTECTIONSUCCESS] =
-      EventListener<PlayerEvent<*>> { onContentProtectionSuccess() }
+      EventListener { event: ContentProtectionSuccessEvent -> onContentProtectionSuccess(event) }
     playerListeners[PlayerEventTypes.RESIZE] =
       EventListener { event: ResizeEvent -> onResize(event) }
     textTrackListeners[TextTrackListEventTypes.ADDTRACK] =
@@ -502,12 +502,12 @@ class PlayerEventEmitter internal constructor(
   private fun onContentProtectionError(event: ContentProtectionErrorEvent) {
     receiveEvent(
       EVENT_CONTENTPROTECTIONERROR,
-      PayloadBuilder().error(event.errorObject.code.id.toString(), event.errorObject.message).build()
+      PayloadBuilder().error(event.errorObject.code.id.toString(), event.errorObject.message, event.errorObject.keySystem).build()
     )
   }
 
-  private fun onContentProtectionSuccess() {
-    receiveEvent(EVENT_CONTENTPROTECTIONSUCCESS, null)
+  private fun onContentProtectionSuccess(event: ContentProtectionSuccessEvent) {
+    receiveEvent(EVENT_CONTENTPROTECTIONSUCCESS, PayloadBuilder().keySystem(event.keySystem).build())
   }
 
   private fun onResize(event: ResizeEvent) {
