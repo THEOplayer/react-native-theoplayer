@@ -259,12 +259,14 @@ export interface PlayerEventMap {
   [PlayerEventType.CONTENT_PROTECTION_SUCCESS]: ContentProtectionSuccessEvent;
 
   /**
-   * Dispatched when the user releases a touch, or the primary mouse button, on the player view.
+   * Dispatched when the user taps or clicks the player view.
    *
    * @remarks
    * <br/> - Also dispatched when the tap lands on an element that the player draws on top of the video, such as a THEOads
-   * overlay, after that element has handled it.
+   * overlay. The order relative to that element's own handling of the tap is not guaranteed.
    * <br/> - Not dispatched for taps on views placed on top of the player view, such as UI controls.
+   * <br/> - Not dispatched on tvOS, or on Android TV devices without touch input.
+   * <br/> - On Web, not dispatched for taps inside an iframe drawn by the player, such as Google IMA ads.
    * <br/> - UI implementations can use it to show or hide their controls while letting taps through to the player.
    */
   [PlayerEventType.VIEW_TAP]: Event<PlayerEventType.VIEW_TAP>;
