@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Added the `PlayerEventType.VIEW_TAP` event, dispatched when the user taps or clicks the player view, so UIs can show or hide their controls while letting taps through to elements drawn by the player, such as THEOads overlays.
 - Added Swift Package Manager support on iOS for apps using standard React Native, with optional native integrations selected through Xcode package traits; tvOS apps should keep using CocoaPods until `react-native-tvos` supports React Native's SPM tooling.
 
+### Fixed
+
+- Fixed an issue on Web where THEOads image overlays blocked the UI controls in fullscreen.
+
 ## [11.10.0] - 19-11-26
 
 ### Added

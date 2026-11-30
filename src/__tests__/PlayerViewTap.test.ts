@@ -114,7 +114,7 @@ function setupNative() {
   return { PlayerEventType, adapter: instances[0]!, nativeView: nativeView! };
 }
 
-function setupWeb() {
+function setupWeb(supportsAspectRatio = true) {
   const PlayerEventType = loadPlayerEventType();
   const { Adapter, instances } = createAdapterClass();
   const hooks = { effects: [] as Array<() => void> };
@@ -127,7 +127,7 @@ function setupWeb() {
       './hooks/useIsAttached': { useIsAttached: () => true },
       'react-native-theoplayer': { PlayerEventType },
     },
-    { CSS: { supports: () => true }, window: {} },
+    { CSS: { supports: (property: string) => property !== 'aspect-ratio' || supportsAspectRatio }, window: {} },
   );
   const tree = THEOplayerView({ config: {} });
   const [container] = findAll(tree, (element) => element.props.className === 'theoplayer-container');
@@ -175,3 +175,10 @@ test('web: releasing a pointer on the player container without a click does not 
   assert.equal(container.props.onPointerUp, undefined);
   assert.deepEqual(adapter.dispatched, []);
 });
+
+for (const supportsAspectRatio of [true, false]) {
+  test(`web: the player container isolates the player's layers from the UI (aspect-ratio supported: ${supportsAspectRatio})`, () => {
+    const { container } = setupWeb(supportsAspectRatio);
+    assert.equal(container.props.style.isolation, 'isolate');
+  });
+}

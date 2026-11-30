@@ -91,6 +91,7 @@ const styles = {
     maxHeight: '100vh',
     maxWidth: '100vw',
     aspectRatio: '16 / 9',
+    isolation: 'isolate',
   } as React.CSSProperties,
   containerNoAspectRatio: {
     width: '100%',
@@ -105,5 +106,6 @@ const styles = {
     right: 0,
     width: '100%',
     height: '100%',
+    isolation: 'isolate',
   } as React.CSSProperties,
 };
