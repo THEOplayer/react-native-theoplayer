@@ -267,6 +267,7 @@ export interface PlayerEventMap {
    * <br/> - Not dispatched for taps on views placed on top of the player view, such as UI controls.
    * <br/> - Not dispatched on tvOS, or on Android TV devices without touch input.
    * <br/> - On Web, not dispatched for taps inside an iframe drawn by the player, such as Google IMA ads.
+   * <br/> - On Android and iOS, not dispatched for a long press. On Web, a long press counts as a click.
    * <br/> - UI implementations can use it to show or hide their controls while letting taps through to the player.
    */
   [PlayerEventType.VIEW_TAP]: Event<PlayerEventType.VIEW_TAP>;
