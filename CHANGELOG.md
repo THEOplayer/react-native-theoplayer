@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Added the `PlayerEventType.VIEW_TAP` event, dispatched when the user taps or clicks the player view, so UIs can show or hide their controls while letting taps through to elements drawn by the player, such as THEOads overlays.
 - Added an option to set the iOS audio session mode before player creation.
 - Added Swift Package Manager support on iOS for apps using standard React Native, with optional native integrations selected through Xcode package traits; tvOS apps should keep using CocoaPods until `react-native-tvos` supports React Native's SPM tooling.
+- Added a `keySystem` property to the `ContentProtectionSuccessEvent` and to the error of the `ContentProtectionErrorEvent`, exposing which DRM key system succeeded or failed.
 
 ### Deprecated
 
