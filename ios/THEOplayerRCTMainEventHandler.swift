@@ -287,7 +287,11 @@ public class THEOplayerRCTMainEventHandler {
         self.contentProtectionSuccessListener = player.addEventListener(type: PlayerEventTypes.CONTENT_PROTECTION_SUCCESS) { [weak self] event in
             if DEBUG_THEOPLAYER_EVENTS { PrintUtils.printLog(logText: "[NATIVE] Received CONTENT_PROTECTION_SUCCESS event from THEOplayer") }
             if let forwardedContentProtectionSuccessEvent = self?.onNativeContentProtectionSuccess {
-                forwardedContentProtectionSuccessEvent([:])
+                var payload: [String: Any] = [:]
+                if let keySystem = event.keySystem {
+                    payload["keySystem"] = keySystem._rawValue
+                }
+                forwardedContentProtectionSuccessEvent(payload)
             }
         }
         if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ContentProtectionSuccess listener attached to THEOplayer") }
@@ -347,14 +351,14 @@ public class THEOplayerRCTMainEventHandler {
                 let errorObject = event.errorObject
                 let errorCodeString = String(errorObject.code.rawValue)
                 let errorCodeMessage = errorObject.message
-                forwardedContentProtectionErrorEvent(
-                    [
-                        "error": [
-                            "errorCode": errorCodeString,
-                            "errorMessage": errorCodeMessage
-                        ]
-                    ]
-                )
+                var error: [String: Any] = [
+                    "errorCode": errorCodeString,
+                    "errorMessage": errorCodeMessage
+                ]
+                if let keySystem = errorObject.keySystem {
+                    error["keySystem"] = keySystem._rawValue
+                }
+                forwardedContentProtectionErrorEvent(["error": error])
             }
         }
         if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ContentProtectionError listener attached to THEOplayer") }
