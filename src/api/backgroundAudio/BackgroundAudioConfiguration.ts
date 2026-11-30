@@ -27,7 +27,7 @@ export interface BackgroundAudioConfiguration {
    * @defaultValue The mode set in `PlayerConfiguration.audioSessionMode`, or `AudioSessionMode.MOVIE_PLAYBACK` if unset.
    *
    * @platform ios
-   * @deprecated Use {@link PlayerConfiguration.audioSessionMode} instead.
+   * @deprecated Use {@link PlayerConfiguration.audioSessionMode} to set the mode before the SDK's asynchronous setup.
    */
   readonly audioSessionMode?: AudioSessionMode;
 

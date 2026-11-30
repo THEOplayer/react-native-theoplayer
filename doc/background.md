@@ -39,6 +39,10 @@ The audio session is shared by all players in the app. `BackgroundAudioConfigura
 deprecated. To migrate, set the mode in the initial player configuration and omit the mode from subsequent
 background audio configuration updates.
 
+To avoid an iOS 27 warning about potential hangs during synchronous audio session setup on the main thread, the
+iOS SDK now configures the session off the main thread. Setting the mode before player creation avoids a conflict
+with the SDK's asynchronous setup for that player.
+
 For backward compatibility, an explicit mode in `player.backgroundAudioConfiguration` still overrides the mode
 after creation. If a later background audio configuration does not specify a mode, it uses the initial mode,
 or `AudioSessionMode.MOVIE_PLAYBACK` if no initial mode was set.
