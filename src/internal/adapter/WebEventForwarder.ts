@@ -7,6 +7,7 @@ import type {
   ChromecastErrorEvent,
   ChromelessPlayer,
   ContentProtectionErrorEvent as NativeContentProtectionErrorEvent,
+  ContentProtectionSuccessEvent as NativeContentProtectionSuccessEvent,
   CurrentSourceChangeEvent as NativeCurrentSourceChangeEvent,
   DimensionChangeEvent as NativeDimensionChangeEvent,
   DurationChangeEvent as NativeDurationChangeEvent,
@@ -262,7 +263,7 @@ export class WebEventForwarder {
   };
 
   private readonly onContentProtectionError = (event: NativeContentProtectionErrorEvent) => {
-    const { code, message: errorMessage, url, status, statusText, response, systemCode } = event.errorObject;
+    const { code, message: errorMessage, url, status, statusText, response, systemCode, keySystem } = event.errorObject;
     this._facade.dispatchEvent(
       new DefaultContentProtectionErrorEvent({
         errorCode: code.toString(),
@@ -272,12 +273,13 @@ export class WebEventForwarder {
         statusText,
         response,
         systemCode,
+        keySystem,
       }),
     );
   };
 
-  private readonly onContentProtectionSuccess = () => {
-    this._facade.dispatchEvent(new DefaultContentProtectionSuccessEvent());
+  private readonly onContentProtectionSuccess = (event: NativeContentProtectionSuccessEvent) => {
+    this._facade.dispatchEvent(new DefaultContentProtectionSuccessEvent(event.keySystem));
   };
 
   private readonly onProgress = () => {

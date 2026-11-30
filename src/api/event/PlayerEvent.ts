@@ -1,4 +1,13 @@
-import type { MediaTrack, PlayerError, PlayerEventType, PresentationMode, TextTrack, TypedSource, ContentProtectionErrorObject } from 'react-native-theoplayer';
+import type {
+  MediaTrack,
+  PlayerError,
+  PlayerEventType,
+  PresentationMode,
+  TextTrack,
+  TypedSource,
+  ContentProtectionErrorObject,
+  KeySystemId,
+} from 'react-native-theoplayer';
 import type { TimeRange } from '../timeranges/TimeRange';
 import type { Event } from './Event';
 
@@ -321,4 +330,12 @@ export interface ContentProtectionErrorEvent extends Event<PlayerEventType.CONTE
  * @category Content Protection
  * @public
  */
-export type ContentProtectionSuccessEvent = Event<PlayerEventType.CONTENT_PROTECTION_SUCCESS>;
+export interface ContentProtectionSuccessEvent extends Event<PlayerEventType.CONTENT_PROTECTION_SUCCESS> {
+  /**
+   * The key system that made the key usable.
+   *
+   * @remarks
+   * Not available when the player cannot determine the key system, for example while casting to Chromecast.
+   */
+  readonly keySystem?: KeySystemId;
+}

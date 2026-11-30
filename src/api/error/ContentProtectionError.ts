@@ -1,3 +1,5 @@
+import type { KeySystemId } from 'react-native-theoplayer';
+
 /**
  * An error related to content protection.
  *
@@ -55,4 +57,13 @@ export interface ContentProtectionErrorObject {
    * Only available for internal CDM errors.
    */
   readonly systemCode?: number;
+
+  /**
+   * The key system that was in use when the error occurred.
+   *
+   * @remarks
+   * Not available when the error cannot be attributed to a single key system, for example when several key systems
+   * were attempted and none is supported, or while casting to Chromecast.
+   */
+  readonly keySystem?: KeySystemId;
 }
