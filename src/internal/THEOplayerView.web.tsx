@@ -57,10 +57,8 @@ export function THEOplayerView(props: React.PropsWithChildren<THEOplayerViewProp
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [container, attachedToDocument]);
 
-  const onPointerUp = (event: React.PointerEvent) => {
-    if (event.button === 0) {
-      adapter.current?.dispatchEvent(new BaseEvent(PlayerEventType.VIEW_TAP));
-    }
+  const onClick = () => {
+    adapter.current?.dispatchEvent(new BaseEvent(PlayerEventType.VIEW_TAP));
   };
 
   return (
@@ -72,10 +70,10 @@ export function THEOplayerView(props: React.PropsWithChildren<THEOplayerViewProp
         // Handle aspect-ratio 16/9 with padding-top: 56.25% to support older versions.
         // {@link https://www.w3schools.com/howto/howto_css_aspect_ratio.asp}
         <div style={styles.containerNoAspectRatio}>
-          <div ref={container} style={styles.absoluteFillNoAspectRatio} className="theoplayer-container" onPointerUp={onPointerUp} />
+          <div ref={container} style={styles.absoluteFillNoAspectRatio} className="theoplayer-container" onClick={onClick} />
         </div>
       ) : (
-        <div ref={container} style={styles.container} className="theoplayer-container" onPointerUp={onPointerUp} />
+        <div ref={container} style={styles.container} className="theoplayer-container" onClick={onClick} />
       )}
       {children}
     </div>

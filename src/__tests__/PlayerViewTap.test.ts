@@ -150,10 +150,10 @@ test('native: a native view tap event dispatches a view tap event', () => {
   );
 });
 
-test('web: releasing the primary pointer on the player container dispatches a view tap event', () => {
+test('web: clicking the player container dispatches a view tap event', () => {
   const { adapter, container } = setupWeb();
-  assert.equal(typeof container.props.onPointerUp, 'function');
-  container.props.onPointerUp({ button: 0 });
+  assert.equal(typeof container.props.onClick, 'function');
+  container.props.onClick();
   assert.deepEqual(
     adapter.dispatched.map((event) => event.type),
     ['viewtap'],
@@ -170,8 +170,8 @@ test('native: the poster lets taps through to the player view', () => {
   assert.equal(poster.props.pointerEvents, 'none');
 });
 
-test('web: releasing a secondary mouse button does not dispatch a view tap event', () => {
+test('web: releasing a pointer on the player container without a click does not dispatch a view tap event', () => {
   const { adapter, container } = setupWeb();
-  container.props.onPointerUp?.({ button: 2 });
+  assert.equal(container.props.onPointerUp, undefined);
   assert.deepEqual(adapter.dispatched, []);
 });
