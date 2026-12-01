@@ -24,9 +24,10 @@ export interface BackgroundAudioConfiguration {
   /**
    * Specify the mode for the native iOS AVAudioSession.
    *
-   * @defaultValue `AudioSessionMode.MOVIE_PLAYBACK`
+   * @defaultValue The mode set in `PlayerConfiguration.audioSessionMode`, or `AudioSessionMode.MOVIE_PLAYBACK` if unset.
    *
    * @platform ios
+   * @deprecated Use {@link PlayerConfiguration.audioSessionMode} to set the mode before the SDK's asynchronous setup.
    */
   readonly audioSessionMode?: AudioSessionMode;
 

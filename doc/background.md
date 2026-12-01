@@ -26,7 +26,26 @@ Other properties of the `backgroundAudioConfiguration` can be used to further cu
 | `enabled`                       | Web, iOS & Android | If enabled, playback continues when transitioning to background.                                                                                                      | `false`                           |
 | `stopOnBackground`              | Web, iOS & Android | If enabled, fully stop playback when the app goes to the background. The player will need to be provided with a new source when the app comes back to the foreground. | `false`                           |
 | `shouldResumeAfterInterruption` | iOS                | Controls whether playback should automatically resume after an interruption, such as an incoming phone call.                                                          | `false`                           |                                                                                                                                                                       |         |
-| `audioSessionMode`              | iOS                | Specifies the [AVAudioSession.Mode](https://developer.apple.com/documentation/avfaudio/avaudiosession/mode)                                                           | `AudioSessionMode.MOVIE_PLAYBACK` |                                                                                                                                                                       |         |
+
+On iOS, use `PlayerConfiguration.audioSessionMode` to set the [AVAudioSession mode](https://developer.apple.com/documentation/avfaudio/avaudiosession/mode) before the player is created:
+
+```tsx
+import { AudioSessionMode, THEOplayerView } from 'react-native-theoplayer';
+
+<THEOplayerView config={{ audioSessionMode: AudioSessionMode.SPOKEN_AUDIO }} />;
+```
+
+The audio session is shared by all players in the app. `BackgroundAudioConfiguration.audioSessionMode` is
+deprecated. To migrate, set the mode in the initial player configuration and omit the mode from subsequent
+background audio configuration updates.
+
+To avoid an iOS 27 warning about potential hangs during synchronous audio session setup on the main thread, the
+iOS SDK now configures the session off the main thread. Setting the mode before player creation avoids a conflict
+with the SDK's asynchronous setup for that player.
+
+For backward compatibility, an explicit mode in `player.backgroundAudioConfiguration` still overrides the mode
+after creation. If a later background audio configuration does not specify a mode, it uses the initial mode,
+or `AudioSessionMode.MOVIE_PLAYBACK` if no initial mode was set.
 
 A use case for enabling `stopOnBackground` could be a live stream that should not be allowed to continue in the
 background, neither in paused nor playing state. The app should be designed to reload the source or the player page when coming back
