@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Added
 
+- Added the `PlayerEventType.VIEW_TAP` event, dispatched when the user taps or clicks the player view, so UIs can show or hide their controls while letting taps through to elements drawn by the player, such as THEOads overlays.
 - Added an option to set the iOS audio session mode before player creation.
 - Added Swift Package Manager support on iOS for apps using standard React Native, with optional native integrations selected through Xcode package traits; tvOS apps should keep using CocoaPods until `react-native-tvos` supports React Native's SPM tooling.
 
@@ -18,6 +19,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
+- Fixed an issue on Web where THEOads image overlays blocked the UI controls in fullscreen.
 - Fixed an issue on Web where the media session position stopped updating and an error was thrown while casting.
 
 ## [11.10.0] - 19-11-26
