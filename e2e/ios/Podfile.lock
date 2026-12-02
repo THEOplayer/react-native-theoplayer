@@ -22,7 +22,7 @@ PODS:
   - hermes-engine (260318099.0.4):
     - hermes-engine/Pre-built (= 260318099.0.4)
   - hermes-engine/Pre-built (260318099.0.4)
-  - MillicastSDK (2.6.0)
+  - MillicastSDK (2.7.1)
   - NielsenAppSDK-XC (10.2.0.0)
   - PromisesObjC (2.4.1)
   - RCT-Folly (2024.11.18.00):
@@ -1369,15 +1369,15 @@ PODS:
   - react-native-google-cast/RNGoogleCast (4.6.2):
     - PromisesObjC
     - React
-  - react-native-theoplayer (11.8.0):
+  - react-native-theoplayer (11.10.0):
     - React-Core
     - THEOplayer-Connector-SideloadedSubtitle (> 11.0.1, ~> 11.0)
-    - THEOplayer-Integration-GoogleCast (~> 11.14)
-    - THEOplayer-Integration-GoogleIMA (~> 11.14)
-    - THEOplayer-Integration-Millicast (~> 11.14)
-    - THEOplayer-Integration-THEOads (~> 11.14)
-    - THEOplayer-Integration-THEOlive (~> 11.14)
-    - THEOplayerSDK-core (~> 11.14)
+    - THEOplayer-Integration-GoogleCast (~> 11.17)
+    - THEOplayer-Integration-GoogleIMA (~> 11.17)
+    - THEOplayer-Integration-Millicast (~> 11.17)
+    - THEOplayer-Integration-THEOads (~> 11.17)
+    - THEOplayer-Integration-THEOlive (~> 11.17)
+    - THEOplayerSDK-core (~> 11.17)
   - react-native-theoplayer-adobe (1.17.0):
     - hermes-engine
     - RCTRequired
@@ -1941,42 +1941,42 @@ PODS:
     - NielsenAppSDK-XC (~> 10)
     - THEOplayer-Connector-Utilities (>= 11.0.0, ~> 11.0)
     - THEOplayerSDK-core (~> 11)
-  - THEOplayer-Connector-SideloadedSubtitle (11.0.6):
+  - THEOplayer-Connector-SideloadedSubtitle (11.0.8):
     - Swifter (= 1.5.0)
     - SwiftSubtitles (= 0.9.1)
     - THEOplayerSDK-core (~> 11)
   - THEOplayer-Connector-Utilities (11.0.6):
     - THEOplayerSDK-core (~> 11)
-  - THEOplayer-Integration-GoogleCast (11.14.1):
-    - THEOplayer-Integration-GoogleCast/Base (= 11.14.1)
-    - THEOplayer-Integration-GoogleCast/Dependencies (= 11.14.1)
-  - THEOplayer-Integration-GoogleCast/Base (11.14.1)
-  - THEOplayer-Integration-GoogleCast/Dependencies (11.14.1):
+  - THEOplayer-Integration-GoogleCast (11.17.0):
+    - THEOplayer-Integration-GoogleCast/Base (= 11.17.0)
+    - THEOplayer-Integration-GoogleCast/Dependencies (= 11.17.0)
+  - THEOplayer-Integration-GoogleCast/Base (11.17.0)
+  - THEOplayer-Integration-GoogleCast/Dependencies (11.17.0):
     - google-cast-sdk-dynamic-xcframework (~> 4.8)
-  - THEOplayer-Integration-GoogleIMA (11.14.1):
-    - THEOplayer-Integration-GoogleIMA/Base (= 11.14.1)
-    - THEOplayer-Integration-GoogleIMA/Dependencies (= 11.14.1)
-  - THEOplayer-Integration-GoogleIMA/Base (11.14.1)
-  - THEOplayer-Integration-GoogleIMA/Dependencies (11.14.1):
+  - THEOplayer-Integration-GoogleIMA (11.17.0):
+    - THEOplayer-Integration-GoogleIMA/Base (= 11.17.0)
+    - THEOplayer-Integration-GoogleIMA/Dependencies (= 11.17.0)
+  - THEOplayer-Integration-GoogleIMA/Base (11.17.0)
+  - THEOplayer-Integration-GoogleIMA/Dependencies (11.17.0):
     - GoogleAds-IMA-iOS-SDK (~> 3.31)
     - GoogleAds-IMA-tvOS-SDK (~> 4.16)
-  - THEOplayer-Integration-Millicast (11.14.1):
-    - THEOplayer-Integration-Millicast/Base (= 11.14.1)
-    - THEOplayer-Integration-Millicast/Dependencies (= 11.14.1)
-  - THEOplayer-Integration-Millicast/Base (11.14.1)
-  - THEOplayer-Integration-Millicast/Dependencies (11.14.1):
-    - MillicastSDK (~> 2.6.0)
-  - THEOplayer-Integration-THEOads (11.14.1):
-    - THEOplayer-Integration-THEOads/Base (= 11.14.1)
-    - THEOplayer-Integration-THEOads/Dependencies (= 11.14.1)
-  - THEOplayer-Integration-THEOads/Base (11.14.1)
-  - THEOplayer-Integration-THEOads/Dependencies (11.14.1):
+  - THEOplayer-Integration-Millicast (11.17.0):
+    - THEOplayer-Integration-Millicast/Base (= 11.17.0)
+    - THEOplayer-Integration-Millicast/Dependencies (= 11.17.0)
+  - THEOplayer-Integration-Millicast/Base (11.17.0)
+  - THEOplayer-Integration-Millicast/Dependencies (11.17.0):
+    - MillicastSDK (~> 2.7.1)
+  - THEOplayer-Integration-THEOads (11.17.0):
+    - THEOplayer-Integration-THEOads/Base (= 11.17.0)
+    - THEOplayer-Integration-THEOads/Dependencies (= 11.17.0)
+  - THEOplayer-Integration-THEOads/Base (11.17.0)
+  - THEOplayer-Integration-THEOads/Dependencies (11.17.0):
     - GoogleAds-IMA-iOS-SDK (~> 3.18)
     - GoogleAds-IMA-tvOS-SDK (~> 4.8)
-  - THEOplayer-Integration-THEOlive (11.14.1):
-    - THEOplayer-Integration-THEOlive/Base (= 11.14.1)
-  - THEOplayer-Integration-THEOlive/Base (11.14.1)
-  - THEOplayerSDK-core (11.14.1)
+  - THEOplayer-Integration-THEOlive (11.17.0):
+    - THEOplayer-Integration-THEOlive/Base (= 11.17.0)
+  - THEOplayer-Integration-THEOlive/Base (11.17.0)
+  - THEOplayerSDK-core (11.17.0)
   - TinyCSV (0.6.1)
   - Yoga (0.0.0):
     - React-Core-prebuilt
@@ -2081,6 +2081,15 @@ DEPENDENCIES:
 SPEC REPOS:
   https://github.com/NielsenDigitalSDK/nielsenappsdk-ios-specs-dynamic.git:
     - NielsenAppSDK-XC
+  https://github.com/THEOplayer/cocoapods-specs.git:
+    - MillicastSDK
+    - THEOplayer-Connector-SideloadedSubtitle
+    - THEOplayer-Integration-GoogleCast
+    - THEOplayer-Integration-GoogleIMA
+    - THEOplayer-Integration-Millicast
+    - THEOplayer-Integration-THEOads
+    - THEOplayer-Integration-THEOlive
+    - THEOplayerSDK-core
   trunk:
     - ComScore
     - ConvivaSDK
@@ -2088,21 +2097,13 @@ SPEC REPOS:
     - google-cast-sdk-dynamic-xcframework
     - GoogleAds-IMA-iOS-SDK
     - GoogleAds-IMA-tvOS-SDK
-    - MillicastSDK
     - PromisesObjC
     - Swifter
     - SwiftSubtitles
     - THEOplayer-Connector-Comscore
     - THEOplayer-Connector-Conviva
     - THEOplayer-Connector-Nielsen
-    - THEOplayer-Connector-SideloadedSubtitle
     - THEOplayer-Connector-Utilities
-    - THEOplayer-Integration-GoogleCast
-    - THEOplayer-Integration-GoogleIMA
-    - THEOplayer-Integration-Millicast
-    - THEOplayer-Integration-THEOads
-    - THEOplayer-Integration-THEOlive
-    - THEOplayerSDK-core
     - TinyCSV
 
 EXTERNAL SOURCES:
@@ -2316,7 +2317,7 @@ SPEC CHECKSUMS:
   GoogleAds-IMA-iOS-SDK: 3ded22b764c34813ede69005fefd270afc3576ee
   GoogleAds-IMA-tvOS-SDK: e43d2ddd224b04b910e42aeb5655380af56976eb
   hermes-engine: a1158910bb7e300b9e3d2f1e2d433f817ec1a4b5
-  MillicastSDK: 690470f2108b5d67288babbebbee36c2cf196b4b
+  MillicastSDK: 24aa6a6ac994c3c821a512ba5f06f58b80b5d024
   NielsenAppSDK-XC: 318d66030dc8a1297747d21d5ce71e0f57384eb5
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   RCT-Folly: 208e257d8a7d3973721d2444bc2a6d3bcc99ff0d
@@ -2360,7 +2361,7 @@ SPEC CHECKSUMS:
   React-microtasksnativemodule: ee36b923519dc23f3711a73941db90781da087af
   React-mutationobservernativemodule: 449425c5681ce9dcf7eb43a0952b6d86baadb9d9
   react-native-google-cast: 872b05bf12f7db32c2f66818fdd5406474af25f1
-  react-native-theoplayer: 5edab13c83c0d702c61b6097ae1dfb4364842a1d
+  react-native-theoplayer: 513c4ba4b33f5174c5e658e71f9e516fd01e9b9b
   react-native-theoplayer-adobe: d1a61d83d11ef27f8f2f779b0efe939fbe5b7d04
   react-native-theoplayer-comscore: fa7a88c23904c9a8f225361e5e95455d1e50e1d9
   react-native-theoplayer-conviva: 495990f41283307c13ed9af16f2997af6564d4cd
@@ -2410,17 +2411,17 @@ SPEC CHECKSUMS:
   THEOplayer-Connector-Comscore: 2e3975be243f0cd97e05b9d8ca2ae320cf03fe15
   THEOplayer-Connector-Conviva: c01b418d1e9bf520c26b23d49b5a99f34523c8fd
   THEOplayer-Connector-Nielsen: 627e42b8b3c91072688a97c216331f383207fe46
-  THEOplayer-Connector-SideloadedSubtitle: 3140ff5fb5181e7c497322cb92f3bcc856e6ba48
+  THEOplayer-Connector-SideloadedSubtitle: cfa8d620ac69c776cdc3fb30b10bed01f0fa7444
   THEOplayer-Connector-Utilities: f75c4915d4d2ae926a9d4d111225cd65f2121856
-  THEOplayer-Integration-GoogleCast: 6c8cc4c2f1fe135966d6e3157816cca5772409c8
-  THEOplayer-Integration-GoogleIMA: 954959db2bee0ab5a76e063e4a9758caae99b036
-  THEOplayer-Integration-Millicast: e4822f6e22688015e9c686f7bc09cbb3596bb96f
-  THEOplayer-Integration-THEOads: 5e5381019a4bbef84aaa93e1d88efff66211f662
-  THEOplayer-Integration-THEOlive: 7cb186ec447c87d5c755421c7573c85c2792534b
-  THEOplayerSDK-core: 2fe6c1cfdb121b2428595b1fca4d07f33b2c7590
+  THEOplayer-Integration-GoogleCast: cf4e6a75b2cbc736d85324f73b160b68e643b51e
+  THEOplayer-Integration-GoogleIMA: 131a18b38884b38f7de8938558e0b90e560986e5
+  THEOplayer-Integration-Millicast: bd818ba2b450a28faedb96f34d5256fef1487b08
+  THEOplayer-Integration-THEOads: e887342b4d718eb4de59487022c78a473c912806
+  THEOplayer-Integration-THEOlive: 7ed438a9e8f71b14398382400c9b73cfc4c51663
+  THEOplayerSDK-core: 86ba01866f4df24d7d5f25e351162370f04b1a9b
   TinyCSV: fd6228edbcf1c07466ac34b76dac5e052143eaba
   Yoga: 506238f8e7575a3c20290b98402eabc8590f57cc
 
-PODFILE CHECKSUM: 7727c38d737fe5c04bdf68164df220354375fb5c
+PODFILE CHECKSUM: d9d7277d2f4509a9387004d3472fb1a09824e284
 
-COCOAPODS: 1.16.2
+COCOAPODS: 1.17.0

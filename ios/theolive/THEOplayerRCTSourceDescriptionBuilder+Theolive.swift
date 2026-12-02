@@ -36,7 +36,7 @@ extension THEOplayerRCTSourceDescriptionBuilder {
       if let src = theoliveData[SD_PROP_SRC] as? String {
           let profile = theoliveData[SD_PROP_PROFILE] as? String;
           let webrtc = buildWebrtcOptions(theoliveData)
-          return TheoLiveSource(channelId: src, drm: contentProtection, profile: profile, webrtc: webrtc)
+          return TheoLiveSource(src: src, drm: contentProtection, profile: profile, webrtc: webrtc)
       }
 #endif
         return nil

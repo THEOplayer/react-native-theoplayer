@@ -44,7 +44,7 @@ let package = Package(
 	dependencies: [
 	    .package(
 	        url: "https://github.com/THEOplayer/theoplayer-sdk-apple",
-	        .upToNextMajor(from: "11.14.0")
+	        .upToNextMajor(from: "11.17.0")
 	    ),
 		.package(
 		    url: "https://github.com/googleads/swift-package-manager-google-interactive-media-ads-ios",

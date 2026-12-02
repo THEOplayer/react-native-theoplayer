@@ -18,7 +18,7 @@ PODS:
   - hermes-engine (260318099.0.4):
     - hermes-engine/Pre-built (= 260318099.0.4)
   - hermes-engine/Pre-built (260318099.0.4)
-  - MillicastSDK (2.7.0)
+  - MillicastSDK (2.7.1)
   - PromisesObjC (2.4.1)
   - RCT-Folly (2024.11.18.00):
     - RCT-Folly/Default (= 2024.11.18.00)
@@ -1436,15 +1436,15 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-theoplayer (11.8.0):
+  - react-native-theoplayer (11.10.0):
     - React-Core
     - THEOplayer-Connector-SideloadedSubtitle (> 11.0.1, ~> 11.0)
-    - THEOplayer-Integration-GoogleCast (~> 11.14)
-    - THEOplayer-Integration-GoogleIMA (~> 11.14)
-    - THEOplayer-Integration-Millicast (~> 11.14)
-    - THEOplayer-Integration-THEOads (~> 11.14)
-    - THEOplayer-Integration-THEOlive (~> 11.14)
-    - THEOplayerSDK-core (~> 11.14)
+    - THEOplayer-Integration-GoogleCast (~> 11.17)
+    - THEOplayer-Integration-GoogleIMA (~> 11.17)
+    - THEOplayer-Integration-Millicast (~> 11.17)
+    - THEOplayer-Integration-THEOads (~> 11.17)
+    - THEOplayer-Integration-THEOlive (~> 11.17)
+    - THEOplayerSDK-core (~> 11.17)
   - React-NativeModulesApple (0.88.0-0):
     - hermes-engine
     - React-bridging
@@ -1890,40 +1890,40 @@ PODS:
   - SwiftSubtitles (0.9.1):
     - DSFRegex (~> 3.3.1)
     - TinyCSV (~> 0.6.1)
-  - THEOplayer-Connector-SideloadedSubtitle (11.0.7):
+  - THEOplayer-Connector-SideloadedSubtitle (11.0.8):
     - Swifter (= 1.5.0)
     - SwiftSubtitles (= 0.9.1)
     - THEOplayerSDK-core (~> 11)
-  - THEOplayer-Integration-GoogleCast (11.15.1):
-    - THEOplayer-Integration-GoogleCast/Base (= 11.15.1)
-    - THEOplayer-Integration-GoogleCast/Dependencies (= 11.15.1)
-  - THEOplayer-Integration-GoogleCast/Base (11.15.1)
-  - THEOplayer-Integration-GoogleCast/Dependencies (11.15.1):
+  - THEOplayer-Integration-GoogleCast (11.17.0):
+    - THEOplayer-Integration-GoogleCast/Base (= 11.17.0)
+    - THEOplayer-Integration-GoogleCast/Dependencies (= 11.17.0)
+  - THEOplayer-Integration-GoogleCast/Base (11.17.0)
+  - THEOplayer-Integration-GoogleCast/Dependencies (11.17.0):
     - google-cast-sdk-dynamic-xcframework (~> 4.8)
-  - THEOplayer-Integration-GoogleIMA (11.15.1):
-    - THEOplayer-Integration-GoogleIMA/Base (= 11.15.1)
-    - THEOplayer-Integration-GoogleIMA/Dependencies (= 11.15.1)
-  - THEOplayer-Integration-GoogleIMA/Base (11.15.1)
-  - THEOplayer-Integration-GoogleIMA/Dependencies (11.15.1):
+  - THEOplayer-Integration-GoogleIMA (11.17.0):
+    - THEOplayer-Integration-GoogleIMA/Base (= 11.17.0)
+    - THEOplayer-Integration-GoogleIMA/Dependencies (= 11.17.0)
+  - THEOplayer-Integration-GoogleIMA/Base (11.17.0)
+  - THEOplayer-Integration-GoogleIMA/Dependencies (11.17.0):
     - GoogleAds-IMA-iOS-SDK (~> 3.31)
     - GoogleAds-IMA-tvOS-SDK (~> 4.16)
-  - THEOplayer-Integration-Millicast (11.15.1):
-    - THEOplayer-Integration-Millicast/Base (= 11.15.1)
-    - THEOplayer-Integration-Millicast/Dependencies (= 11.15.1)
-  - THEOplayer-Integration-Millicast/Base (11.15.1)
-  - THEOplayer-Integration-Millicast/Dependencies (11.15.1):
-    - MillicastSDK (~> 2.7.0)
-  - THEOplayer-Integration-THEOads (11.15.1):
-    - THEOplayer-Integration-THEOads/Base (= 11.15.1)
-    - THEOplayer-Integration-THEOads/Dependencies (= 11.15.1)
-  - THEOplayer-Integration-THEOads/Base (11.15.1)
-  - THEOplayer-Integration-THEOads/Dependencies (11.15.1):
+  - THEOplayer-Integration-Millicast (11.17.0):
+    - THEOplayer-Integration-Millicast/Base (= 11.17.0)
+    - THEOplayer-Integration-Millicast/Dependencies (= 11.17.0)
+  - THEOplayer-Integration-Millicast/Base (11.17.0)
+  - THEOplayer-Integration-Millicast/Dependencies (11.17.0):
+    - MillicastSDK (~> 2.7.1)
+  - THEOplayer-Integration-THEOads (11.17.0):
+    - THEOplayer-Integration-THEOads/Base (= 11.17.0)
+    - THEOplayer-Integration-THEOads/Dependencies (= 11.17.0)
+  - THEOplayer-Integration-THEOads/Base (11.17.0)
+  - THEOplayer-Integration-THEOads/Dependencies (11.17.0):
     - GoogleAds-IMA-iOS-SDK (~> 3.18)
     - GoogleAds-IMA-tvOS-SDK (~> 4.8)
-  - THEOplayer-Integration-THEOlive (11.15.1):
-    - THEOplayer-Integration-THEOlive/Base (= 11.15.1)
-  - THEOplayer-Integration-THEOlive/Base (11.15.1)
-  - THEOplayerSDK-core (11.15.1)
+  - THEOplayer-Integration-THEOlive (11.17.0):
+    - THEOplayer-Integration-THEOlive/Base (= 11.17.0)
+  - THEOplayer-Integration-THEOlive/Base (11.17.0)
+  - THEOplayerSDK-core (11.17.0)
   - TinyCSV (0.6.1)
   - Yoga (0.0.0):
     - React-Core-prebuilt
@@ -2030,6 +2030,7 @@ SPEC REPOS:
     - THEOplayer-Integration-Millicast
     - THEOplayer-Integration-THEOads
     - THEOplayer-Integration-THEOlive
+    - THEOplayerSDK-core
   trunk:
     - DSFRegex
     - google-cast-sdk-dynamic-xcframework
@@ -2038,7 +2039,6 @@ SPEC REPOS:
     - PromisesObjC
     - Swifter
     - SwiftSubtitles
-    - THEOplayerSDK-core
     - TinyCSV
 
 EXTERNAL SOURCES:
@@ -2242,7 +2242,7 @@ SPEC CHECKSUMS:
   GoogleAds-IMA-iOS-SDK: 3ded22b764c34813ede69005fefd270afc3576ee
   GoogleAds-IMA-tvOS-SDK: e43d2ddd224b04b910e42aeb5655380af56976eb
   hermes-engine: a1158910bb7e300b9e3d2f1e2d433f817ec1a4b5
-  MillicastSDK: 2341c7db13fcbf901991b285751386e4a2c03a31
+  MillicastSDK: 24aa6a6ac994c3c821a512ba5f06f58b80b5d024
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   RCT-Folly: 208e257d8a7d3973721d2444bc2a6d3bcc99ff0d
   RCTDeprecation: 0d69960e8dde312aa5643dc429e8eeadf1c2e79f
@@ -2286,7 +2286,7 @@ SPEC CHECKSUMS:
   React-mutationobservernativemodule: 449425c5681ce9dcf7eb43a0952b6d86baadb9d9
   react-native-google-cast: 872b05bf12f7db32c2f66818fdd5406474af25f1
   react-native-safe-area-context: b1c9f15a36e597e9cef4c5526e209ef2645bc2e0
-  react-native-theoplayer: 5edab13c83c0d702c61b6097ae1dfb4364842a1d
+  react-native-theoplayer: 513c4ba4b33f5174c5e658e71f9e516fd01e9b9b
   React-NativeModulesApple: 1a23c1296a26b21ac1acfd49fe2d4acded82a476
   React-networking: ad19a277d13eb3241476cb1a3806113ad0b26d4b
   React-oscompat: c575093359e5ea6890f2aa421bac5c3260e4723c
@@ -2328,16 +2328,16 @@ SPEC CHECKSUMS:
   SocketRocket: 9c5c51020fcd1d1d9a4c6d626d5efef98e15425c
   Swifter: e71dd674404923d7f03ebb03f3f222d1c570bc8e
   SwiftSubtitles: c659af19d710a2946779015464c0577d07fe4666
-  THEOplayer-Connector-SideloadedSubtitle: 85288be59843a8d1553ce144bab23c43256c23f8
-  THEOplayer-Integration-GoogleCast: f0fc6d035d371e1592be17ad3e0c8ebf7f2475c0
-  THEOplayer-Integration-GoogleIMA: 2e739fb269d2cf87f1a520d3fa222242e97edfc6
-  THEOplayer-Integration-Millicast: 56ae245748a763049b0d10955f57c0ace6f3b818
-  THEOplayer-Integration-THEOads: 21a1485c1124ad8d2a6444663e697dea5a734e1d
-  THEOplayer-Integration-THEOlive: b4689b065c00358699a96030152a25bb510483de
-  THEOplayerSDK-core: 3b75ee67433e3771591aa99571632eccc494f0c8
+  THEOplayer-Connector-SideloadedSubtitle: cfa8d620ac69c776cdc3fb30b10bed01f0fa7444
+  THEOplayer-Integration-GoogleCast: cf4e6a75b2cbc736d85324f73b160b68e643b51e
+  THEOplayer-Integration-GoogleIMA: 131a18b38884b38f7de8938558e0b90e560986e5
+  THEOplayer-Integration-Millicast: bd818ba2b450a28faedb96f34d5256fef1487b08
+  THEOplayer-Integration-THEOads: e887342b4d718eb4de59487022c78a473c912806
+  THEOplayer-Integration-THEOlive: 7ed438a9e8f71b14398382400c9b73cfc4c51663
+  THEOplayerSDK-core: 86ba01866f4df24d7d5f25e351162370f04b1a9b
   TinyCSV: fd6228edbcf1c07466ac34b76dac5e052143eaba
   Yoga: 506238f8e7575a3c20290b98402eabc8590f57cc
 
 PODFILE CHECKSUM: da0488b8c0e5886385f9c4fcab2bc0422bcf1384
 
-COCOAPODS: 1.16.2
+COCOAPODS: 1.17.0
