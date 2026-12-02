@@ -1,5 +1,6 @@
 import type {
   ContentProtectionErrorObject,
+  KeySystemId,
   MediaTrack,
   PlayerError,
   PlayerVersion,
@@ -167,7 +168,9 @@ export interface NativeContentProtectionErrorEvent {
   error: ContentProtectionErrorObject;
 }
 
-export type NativeContentProtectionSuccessEvent = Record<string, never>;
+export interface NativeContentProtectionSuccessEvent {
+  keySystem?: KeySystemId;
+}
 
 export interface NativePlayerStateEvent {
   readonly version: PlayerVersion;

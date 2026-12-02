@@ -433,8 +433,8 @@ export class THEOplayerView extends PureComponent<React.PropsWithChildren<THEOpl
     this._facade?.dispatchEvent(new DefaultContentProtectionErrorEvent(event.nativeEvent.error));
   };
 
-  private _onContentProtectionSuccess = (_event: NativeSyntheticEvent<NativeContentProtectionSuccessEvent>) => {
-    this._facade?.dispatchEvent(new DefaultContentProtectionSuccessEvent());
+  private _onContentProtectionSuccess = (event: NativeSyntheticEvent<NativeContentProtectionSuccessEvent>) => {
+    this._facade?.dispatchEvent(new DefaultContentProtectionSuccessEvent(event.nativeEvent.keySystem));
   };
 
   private _onVideoResize = (event: NativeSyntheticEvent<NativeVideoResizeEvent>) => {

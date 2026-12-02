@@ -18,6 +18,7 @@ import {
   DurationChangeEvent,
   ErrorEvent,
   Interstitial,
+  KeySystemId,
   LoadedMetadataEvent,
   MediaTrack,
   MediaTrackEvent,
@@ -328,7 +329,7 @@ export class DefaultContentProtectionSuccessEvent
   extends BaseEvent<PlayerEventType.CONTENT_PROTECTION_SUCCESS>
   implements ContentProtectionSuccessEvent
 {
-  constructor() {
+  constructor(public readonly keySystem?: KeySystemId) {
     super(PlayerEventType.CONTENT_PROTECTION_SUCCESS);
   }
 }
