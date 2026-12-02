@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Added Swift Package Manager support on iOS for apps using standard React Native, with optional native integrations selected through Xcode package traits; tvOS apps should keep using CocoaPods until `react-native-tvos` supports React Native's SPM tooling.
 - Added a `keySystem` property to the `ContentProtectionSuccessEvent` and to the error of the `ContentProtectionErrorEvent`, exposing which DRM key system succeeded or failed.
 
+### Changed
+
+- Raised the minimum supported THEOplayer SDK version to 11.17.0 on all platforms.
+
 ### Deprecated
 
 - Deprecated `BackgroundAudioConfiguration.audioSessionMode` on iOS in favor of `PlayerConfiguration.audioSessionMode`.
