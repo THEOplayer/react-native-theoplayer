@@ -273,7 +273,7 @@ export class WebEventForwarder {
         statusText,
         response,
         systemCode,
-        keySystem,
+        ...(keySystem !== undefined && { keySystem }),
       }),
     );
   };
