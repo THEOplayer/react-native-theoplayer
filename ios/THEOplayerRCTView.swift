@@ -53,6 +53,7 @@ public class THEOplayerRCTView: UIView {
     var uiConfig = UIConfig()
     var theoliveConfig = THEOliveConfig()
     var cmcdConfig = CmcdConfig()
+    var peakBitRateConfig = PeakBitRateConfig()
     
     public var bypassDropInstanceOnReactLifecycle = false // controls superView detaching behaviour
     

@@ -175,6 +175,11 @@ export interface THEOplayer extends EventDispatcher<PlayerEventMap> {
 
   /**
    * Used to set the current selected video quality by passing its `uid`, or `undefined` to select none.
+   *
+   * @remarks
+   * <br/> - On iOS and tvOS, the player only restricts itself to the provided qualities for THEOlive sources.
+   * <br/> - On iOS and tvOS, the highest bandwidth of the provided qualities is also applied as a peak bitrate cap, which limits HLS playback to that bandwidth.
+   * If `abr.preferredPeakBitRate` is also set, the lower of the two applies. The cap is removed when the target video quality is cleared, or a new source or video track is selected.
    */
   targetVideoQuality: number | number[] | undefined;
 
