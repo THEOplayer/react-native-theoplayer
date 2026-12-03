@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 
 - Raised the minimum supported THEOplayer SDK version to 11.17.0 on all platforms.
+- Changed `targetVideoQuality` on iOS and tvOS so HLS streams stay at or below the highest selected quality when possible.
 
 ### Changed
 
