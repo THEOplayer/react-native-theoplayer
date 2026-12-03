@@ -261,8 +261,7 @@ sideloaded-subtitle connector. It assumes `SideloadedTextTracks` is selected in
 Xcode. Omit the connector dependency and product if that feature is
 not used; a version package should not introduce features you did not select.
 
-The exact versions below are examples, not a list of current requirements or
-recommended latest releases. Replace them with versions you have tested that
+Replace the version placeholders below with versions you have tested that
 satisfy the constraints of your installed `react-native-theoplayer` version and other packages.
 
 `ios/AppNativeVersions/Package.swift`:
@@ -283,11 +282,11 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/THEOplayer/theoplayer-sdk-apple",
-            exact: "11.15.1"
+            exact: "<tested THEOplayer version>"
         ),
         .package(
             url: "https://github.com/THEOplayer/iOS-Connector",
-            exact: "11.0.7"
+            exact: "<tested connector version>"
         ),
     ],
     targets: [

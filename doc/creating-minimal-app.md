@@ -97,12 +97,12 @@ set various Android-specific react-native-theoplayer options:
 
 ```groovy
 # Version of the (Android) THEOplayer SDK, if not specified, the latest available version is set.
-#THEOplayer_sdk=9.6.1
+#THEOplayer_sdk=<THEOplayer SDK version>
 
 # Override Android sdk versions
-#THEOplayer_compileSdkVersion = 35
-#THEOplayer_minSdkVersion = 21
-#THEOplayer_targetSdkVersion = 35
+#THEOplayer_compileSdkVersion = <Android compile SDK version>
+#THEOplayer_minSdkVersion = <Android minimum SDK version>
+#THEOplayer_targetSdkVersion = <Android target SDK version>
 
 # Toggle player event logging using tag 'VideoPlayer' (default: false)
 #THEOplayer_logPlayerEvents = true
