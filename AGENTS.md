@@ -1,6 +1,6 @@
 # Project Rules
 
-- Keep one named class or API interface per file, with a matching filename. Extract nested implementation classes as well; companion objects and anonymous implementations may remain with their owner.
+- Keep one named class or API interface per file, with a matching filename. Extract nested implementation classes as well; companion objects and anonymous implementations may remain with their owner. Event modules (`*Event.ts`) group the event interfaces of one area.
 - Document API types and every API member consistently with neighboring files: summary, units, fallback behavior, parameters, return values, lifecycle and platform limits. Use TSDoc (`@category`, `@public`, `@platform`, `@remarks`) for the public TypeScript API and KDoc for Android APIs.
 - Keep facade implementations policy-free. Integrations own playback synchronization and advertising lifecycle; native player access must bypass facade overrides.
 - Use `npm run` for package scripts and Node as the runtime. Run `npm run typescript`, `npm run lint`, and focused Node tests with `node --test src/__tests__/PlayerFacade*.test.ts` (Node 22.18+).
