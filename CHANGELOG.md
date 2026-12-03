@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - Fixed an issue on Web where THEOads image overlays blocked the UI controls in fullscreen.
 - Fixed an issue on Web where the media session position stopped updating and an error was thrown while casting.
+- Fixed an issue on iOS where `currentProgramDateTime` reported `0` instead of `undefined` when no program date time was available.
 
 ## [11.10.0] - 19-11-26
 

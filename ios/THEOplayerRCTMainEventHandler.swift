@@ -215,14 +215,13 @@ public class THEOplayerRCTMainEventHandler {
         self.timeUpdateListener = player.addEventListener(type: PlayerEventTypes.TIME_UPDATE) { [weak self] event in
             //if DEBUG_THEOPLAYER_EVENTS { PrintUtils.printLog(logText: "[NATIVE] Received TIME_UPDATE event from THEOplayer") }
             if let forwardedTimeUpdateEvent = self?.onNativeTimeUpdate {
-                let currentTime = event.currentTime * 1000                                                          // sec -> msec
-                let currentProgramDateTime = (event.currentProgramDateTime?.timeIntervalSince1970 ?? 0.0) * 1000    // sec -> msec
-                forwardedTimeUpdateEvent(
-                    [
-                        "currentTime": currentTime,
-                        "currentProgramDateTime": currentProgramDateTime
-                    ]
-                )
+                var payload: [String: Any] = [
+                    "currentTime": event.currentTime * 1000                                                         // sec -> msec
+                ]
+                if let currentProgramDateTime = event.currentProgramDateTime {
+                    payload["currentProgramDateTime"] = currentProgramDateTime.timeIntervalSince1970 * 1000      // sec -> msec
+                }
+                forwardedTimeUpdateEvent(payload)
             }
         }
         if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] TimeUpdate listener attached to THEOplayer") }
