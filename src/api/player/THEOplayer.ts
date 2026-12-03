@@ -178,7 +178,7 @@ export interface THEOplayer extends EventDispatcher<PlayerEventMap> {
    *
    * @remarks
    * <br/> - On iOS and tvOS, the player only restricts itself to the provided qualities for THEOlive sources.
-   * <br/> - On iOS and tvOS, the highest bandwidth of the provided qualities is also applied as a peak bitrate cap, which limits HLS playback to that bandwidth.
+   * <br/> - On iOS and tvOS, the highest bandwidth of the provided qualities is also applied as `abr.preferredPeakBitRate`, which AVPlayer uses as a preferred upper limit for HLS playback.
    * If `abr.preferredPeakBitRate` is also set, the lower of the two applies. The cap is removed when the target video quality is cleared, or a new source or video track is selected.
    */
   targetVideoQuality: number | number[] | undefined;
