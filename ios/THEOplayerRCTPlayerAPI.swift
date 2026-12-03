@@ -356,6 +356,7 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
             let videoTracks: VideoTrackList = player.videoTracks
             let videoTrackCount = videoTracks.count
             guard videoTrackCount > 0 else {
+                theView.setTargetQualityPeakBitRate(0, on: player)
                 return
             }
             var activeVideoTrack: VideoTrack?
@@ -388,6 +389,8 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
                         PrintUtils.printLog(logText: "[NATIVE] targetQualities: \(uids) set on active videotrack. (no match or empty) => no quality restriction.")
                     }
                 }
+            } else {
+                theView.setTargetQualityPeakBitRate(0, on: player)
             }
         }
     }
