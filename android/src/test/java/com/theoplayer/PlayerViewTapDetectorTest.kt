@@ -43,6 +43,23 @@ class PlayerViewTapDetectorTest {
   }
 
   @Test
+  fun releaseBeyondTouchSlopIsNotATap() {
+    assertEquals(
+      0,
+      taps(
+        Triple(MotionEvent.ACTION_DOWN, 100f, 100f),
+        Triple(MotionEvent.ACTION_MOVE, 107f, 100f),
+        Triple(MotionEvent.ACTION_UP, 120f, 100f),
+      ),
+    )
+  }
+
+  @Test
+  fun releaseBeyondTouchSlopWithoutMovesIsNotATap() {
+    assertEquals(0, taps(Triple(MotionEvent.ACTION_DOWN, 100f, 100f), Triple(MotionEvent.ACTION_UP, 100f, 120f)))
+  }
+
+  @Test
   fun cancelledGestureIsNotATap() {
     assertEquals(0, taps(Triple(MotionEvent.ACTION_DOWN, 100f, 100f), Triple(MotionEvent.ACTION_CANCEL, 100f, 100f)))
   }

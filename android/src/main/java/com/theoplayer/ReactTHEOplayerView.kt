@@ -145,6 +145,9 @@ class ReactTHEOplayerView(private val reactContext: ThemedReactContext) :
    */
   override fun dispatchTouchEvent(event: MotionEvent): Boolean {
     val handled = super.dispatchTouchEvent(event)
+    for (i in 0 until event.historySize) {
+      tapDetector.onTouchEvent(MotionEvent.ACTION_MOVE, event.getHistoricalX(i), event.getHistoricalY(i), event.getHistoricalEventTime(i))
+    }
     if (tapDetector.onTouchEvent(event.actionMasked, event.x, event.y, event.eventTime)) {
       eventEmitter.emitViewTap()
     }
