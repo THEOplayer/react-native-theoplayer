@@ -14,11 +14,13 @@ end
 if theofeatures.empty?
   theoconfigfiles = ["theoplayer-config.json", "react-native-theoplayer.json"]
   # support monorepos and custom folder structure by walking up to the root
-  searchdirs = [Pathname(__dir__).join("../..")] + Pod::Config.instance.installation_root.ascend.to_a
+  walkroot = Pod::Config.instance.installation_root
+  walkroot = walkroot.parent if walkroot.realpath == Pathname(__dir__).realpath
+  searchdirs = [Pathname("#{__dir__}/../..")] + walkroot.ascend.to_a
   configpaths = searchdirs.map { |dir| theoconfigfiles.map { |file| dir.join(file) }.select(&:exist?) }.find(&:any?) || []
   configpaths.each do |configpath|
     puts "THEOplayer config found: #{configpath}"
-    theofeatures = JSON.parse(configpath.read).dig("ios", "features") || []
+    theofeatures = Array(JSON.parse(configpath.read).dig("ios", "features"))
     break if theofeatures.any?
   end
 end
