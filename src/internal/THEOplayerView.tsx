@@ -124,6 +124,7 @@ interface THEOplayerRCTViewProps {
   onNativeContentProtectionSuccess: (event: NativeSyntheticEvent<NativeContentProtectionSuccessEvent>) => void;
   onNativeDimensionChange: (event: NativeSyntheticEvent<NativeDimensionChangeEvent>) => void;
   onNativeVideoResize: (event: NativeSyntheticEvent<NativeVideoResizeEvent>) => void;
+  onNativeViewTap: () => void;
 }
 
 interface THEOplayerRCTViewState {
@@ -432,12 +433,16 @@ export class THEOplayerView extends PureComponent<React.PropsWithChildren<THEOpl
     this._facade?.dispatchEvent(new DefaultContentProtectionErrorEvent(event.nativeEvent.error));
   };
 
-  private _onContentProtectionSuccess = (_event: NativeSyntheticEvent<NativeContentProtectionSuccessEvent>) => {
-    this._facade?.dispatchEvent(new DefaultContentProtectionSuccessEvent());
+  private _onContentProtectionSuccess = (event: NativeSyntheticEvent<NativeContentProtectionSuccessEvent>) => {
+    this._facade?.dispatchEvent(new DefaultContentProtectionSuccessEvent(event.nativeEvent.keySystem));
   };
 
   private _onVideoResize = (event: NativeSyntheticEvent<NativeVideoResizeEvent>) => {
     this._facade?.dispatchEvent(new DefaultVideoResizeEvent(event.nativeEvent.videoWidth, event.nativeEvent.videoHeight));
+  };
+
+  private _onViewTap = () => {
+    this._facade?.dispatchEvent(new BaseEvent(PlayerEventType.VIEW_TAP));
   };
 
   private _updatePoster = () => {
@@ -521,6 +526,7 @@ export class THEOplayerView extends PureComponent<React.PropsWithChildren<THEOpl
           onNativeContentProtectionSuccess={this._onContentProtectionSuccess}
           onNativeDimensionChange={this._onDimensionChange}
           onNativeVideoResize={this._onVideoResize}
+          onNativeViewTap={this._onViewTap}
         />
         {posterActive && <Poster uri={poster} style={posterStyle} />}
         {children}

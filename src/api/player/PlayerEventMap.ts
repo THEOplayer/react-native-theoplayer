@@ -67,6 +67,7 @@ export enum PlayerEventType {
   VIDEO_RESIZE = 'videoresize',
   CONTENT_PROTECTION_ERROR = 'contentprotectionerror',
   CONTENT_PROTECTION_SUCCESS = 'contentprotectionsuccess',
+  VIEW_TAP = 'viewtap',
 }
 
 /**
@@ -256,4 +257,18 @@ export interface PlayerEventMap {
    * Dispatched when content protection succeeds, i.e. when the key session for a media track was successfully set up.
    */
   [PlayerEventType.CONTENT_PROTECTION_SUCCESS]: ContentProtectionSuccessEvent;
+
+  /**
+   * Dispatched when the user taps or clicks the player view.
+   *
+   * @remarks
+   * <br/> - Also dispatched when the tap lands on an element that the player draws on top of the video, such as a THEOads
+   * overlay. The order relative to that element's own handling of the tap is not guaranteed.
+   * <br/> - Not dispatched for taps on views placed on top of the player view, such as UI controls.
+   * <br/> - Not dispatched on tvOS, or on Android TV devices without touch input.
+   * <br/> - On Web, not dispatched for taps inside an iframe drawn by the player, such as Google IMA ads.
+   * <br/> - On Android and iOS, not dispatched for a long press. On Web, a long press counts as a click.
+   * <br/> - UI implementations can use it to show or hide their controls while letting taps through to the player.
+   */
+  [PlayerEventType.VIEW_TAP]: Event<PlayerEventType.VIEW_TAP>;
 }

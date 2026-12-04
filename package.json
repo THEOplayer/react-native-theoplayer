@@ -1,6 +1,6 @@
 {
   "name": "react-native-theoplayer",
-  "version": "11.10.0",
+  "version": "11.11.0",
   "description": "A THEOplayer video component for react-native.",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
@@ -17,6 +17,7 @@
     "react-native-theoplayer.json",
     "CHANGELOG.md",
     "app.plugin.js",
+    "Package.swift",
     "!lib/typescript/example",
     "!android/build",
     "!ios/build",
@@ -70,7 +71,7 @@
     "react": "^19.2.3",
     "react-native": "^0.86.2",
     "react-native-builder-bob": "^0.39.1",
-    "theoplayer": "^11.14.0",
+    "theoplayer": "^11.17.0",
     "typedoc": "^0.28.20",
     "typedoc-plugin-mdn-links": "^5.1.1",
     "typescript": "5.1.6",
@@ -79,7 +80,7 @@
   "peerDependencies": {
     "react": "*",
     "react-native": "*",
-    "theoplayer": "^11.14.0"
+    "theoplayer": "^11.17.0"
   },
   "peerDependenciesMeta": {
     "theoplayer": {

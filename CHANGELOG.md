@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [11.11.0] - 03-12-26
+
+### Added
+
+- Added the `PlayerEventType.VIEW_TAP` event, dispatched when the user taps or clicks the player view, so UIs can show or hide their controls while letting taps through to elements drawn by the player, such as THEOads overlays.
+- Added an option to set the iOS audio session mode before player creation.
+- Added Swift Package Manager support on iOS for apps using standard React Native, with optional native integrations selected through Xcode package traits; tvOS apps should keep using CocoaPods until `react-native-tvos` supports React Native's SPM tooling.
+- Added a `keySystem` property to the `ContentProtectionSuccessEvent` and to the error of the `ContentProtectionErrorEvent`, exposing which DRM key system succeeded or failed.
+
+### Changed
+
+- Raised the minimum supported THEOplayer SDK version to 11.17.0 on all platforms.
+
+### Deprecated
+
+- Deprecated `BackgroundAudioConfiguration.audioSessionMode` on iOS in favor of `PlayerConfiguration.audioSessionMode`.
+
+### Fixed
+
+- Fixed an issue on Web where THEOads image overlays blocked the UI controls in fullscreen.
+- Fixed an issue on Web where the media session position stopped updating and an error was thrown while casting.
+
 ## [11.10.0] - 19-11-26
 
 ### Added
