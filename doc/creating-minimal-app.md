@@ -186,6 +186,11 @@ THEOlive is always included.
 The CocoaPods setup reads the feature configuration and adds the corresponding native dependencies during `pod install`.
 It also supports `theoplayer-config.json` as an alternative filename.
 
+If the file is not in the app root, for example in a monorepo or with isolated package installs such as pnpm or Bun,
+CocoaPods searches upward from the directory that contains the `Podfile` and uses the nearest directory with a
+configuration file. An app-level file therefore takes precedence over one at the repository root, and a file with an
+empty `features` array disables the optional integrations for that app.
+
 Some RN templates miss a specific Swift version setting for tvOS. To fix this add a custom build setting to your tvOS app target:
 ```
 SWIFT_VERSION 5.0
