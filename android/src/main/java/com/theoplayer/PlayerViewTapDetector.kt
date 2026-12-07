@@ -36,10 +36,13 @@ internal class PlayerViewTapDetector(private val touchSlop: Float, private val l
         downY = y
         downTime = eventTime
       }
-      MotionEvent.ACTION_MOVE -> if (abs(x - downX) > touchSlop || abs(y - downY) > touchSlop) tapCandidate = false
-      MotionEvent.ACTION_UP -> return (tapCandidate && eventTime - downTime <= longPressTimeout).also { tapCandidate = false }
+      MotionEvent.ACTION_MOVE -> if (exceedsTouchSlop(x, y)) tapCandidate = false
+      MotionEvent.ACTION_UP ->
+        return (tapCandidate && !exceedsTouchSlop(x, y) && eventTime - downTime <= longPressTimeout).also { tapCandidate = false }
       MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_POINTER_DOWN -> tapCandidate = false
     }
     return false
   }
+
+  private fun exceedsTouchSlop(x: Float, y: Float) = abs(x - downX) > touchSlop || abs(y - downY) > touchSlop
 }

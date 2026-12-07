@@ -97,12 +97,12 @@ set various Android-specific react-native-theoplayer options:
 
 ```groovy
 # Version of the (Android) THEOplayer SDK, if not specified, the latest available version is set.
-#THEOplayer_sdk=9.6.1
+#THEOplayer_sdk=<THEOplayer SDK version>
 
 # Override Android sdk versions
-#THEOplayer_compileSdkVersion = 35
-#THEOplayer_minSdkVersion = 21
-#THEOplayer_targetSdkVersion = 35
+#THEOplayer_compileSdkVersion = <Android compile SDK version>
+#THEOplayer_minSdkVersion = <Android minimum SDK version>
+#THEOplayer_targetSdkVersion = <Android target SDK version>
 
 # Toggle player event logging using tag 'VideoPlayer' (default: false)
 #THEOplayer_logPlayerEvents = true
@@ -236,22 +236,12 @@ that support is available.
 
 #### Compatible Player Package
 
-The installed `react-native-theoplayer` package must contain `Package.swift`.
-For a reproducible SPM-enabled build, install this tested source revision:
+SPM support requires `react-native-theoplayer` 11.11.0 or later, which includes `Package.swift`.
+Install the package from npm as usual:
 
 ```sh
-npm install "react-native-theoplayer@git+https://github.com/THEOplayer/react-native-theoplayer.git#58c4d95f13451a7869c906aa007d66b2576c81bf"
+npm install react-native-theoplayer
 ```
-
-This source build reports version `11.10.0`, but it is not the published npm
-`11.10.0` archive, which does not include SPM support. The commit pin identifies
-the compatible source precisely; it does not imply that an SPM-enabled release
-has already been published.
-
-Git and a working Node/npm build environment are required. npm builds the
-package during installation and places it in the normal
-`node_modules/react-native-theoplayer` folder, not a linked checkout.
-Do not use `--ignore-scripts` for this source installation.
 
 #### React Native Autolinking and Package Traits
 
