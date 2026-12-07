@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
-- Fixed an issue on iOS and tvOS where `react-native-theoplayer.json` was not found in monorepos.
+- Fixed an issue on iOS and tvOS where CocoaPods did not find `react-native-theoplayer.json` in monorepos or with isolated package installs, such as pnpm or Bun.
 - Fixed an issue on Web where THEOads image overlays blocked the UI controls in fullscreen.
 - Fixed an issue on Web where the media session position stopped updating and an error was thrown while casting.
 
