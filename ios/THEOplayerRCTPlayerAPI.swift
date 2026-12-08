@@ -72,6 +72,7 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
         withViewAndPlayer(node) { theView, player in
             let (sourceDescription, metadataAndChapterTrackDescriptions) = THEOplayerRCTSourceDescriptionBuilder.buildSourceDescription(src)
             self.triggerViewHierarchyValidation(player)
+            theView.setTargetQualityPeakBitRate(0, on: player)
             self.setNewSourceDescription(player: player, srcDescription: sourceDescription)
             theView.processMetadataAndChapterTracks(trackDescriptions: metadataAndChapterTrackDescriptions)
         } onFailure: {
@@ -99,7 +100,7 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
 
     @objc(setABRConfig:abrConfig:)
     func setABRConfig(_ node: NSNumber, abrConfig: NSDictionary) -> Void {
-        withViewAndPlayer(node) { _, player in
+        withViewAndPlayer(node) { theView, player in
             if DEBUG_PLAYER_API { PrintUtils.printLog(logText: "[NATIVE] Setting abrConfig on TheoPlayer") }
             if let configuredTargetBuffer = abrConfig["targetBuffer"] as? Double {
                 player.abr.targetBuffer = configuredTargetBuffer
@@ -107,9 +108,9 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
                 player.abr.targetBuffer = Double(configuredTargetBuffer)
             }
             if let configuredPreferredPeakBitRate = abrConfig["preferredPeakBitRate"] as? Double {
-                player.abr.preferredPeakBitRate = configuredPreferredPeakBitRate
+                theView.setPreferredPeakBitRate(configuredPreferredPeakBitRate, on: player)
             } else if let configuredPreferredPeakBitRate = abrConfig["preferredPeakBitRate"] as? Int {
-                player.abr.preferredPeakBitRate = Double(configuredPreferredPeakBitRate)
+                theView.setPreferredPeakBitRate(Double(configuredPreferredPeakBitRate), on: player)
             }
             if let configuredPreferredMaximumResolution = abrConfig["preferredMaximumResolution"] as? [String:Double] {
                 if let width = configuredPreferredMaximumResolution["width"],
@@ -331,7 +332,9 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
 
     @objc(setSelectedVideoTrack:uid:)
     func setSelectedVideoTrack(_ node: NSNumber, uid: NSNumber) -> Void {
-        withViewAndPlayer(node) { _, player in
+        withViewAndPlayer(node) { theView, player in
+            // Selecting a video track resets the target video quality on the JS side.
+            theView.setTargetQualityPeakBitRate(0, on: player)
             let uidValue = uid.intValue
             let videoTracks: VideoTrackList = player.videoTracks
             let videoTrackCount = videoTracks.count
@@ -349,10 +352,11 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
 
     @objc(setTargetVideoQuality:uids:)
     func setTargetVideoQuality(_ node: NSNumber, uids: [NSNumber]) -> Void {
-        withViewAndPlayer(node) { _, player in
+        withViewAndPlayer(node) { theView, player in
             let videoTracks: VideoTrackList = player.videoTracks
             let videoTrackCount = videoTracks.count
             guard videoTrackCount > 0 else {
+                theView.setTargetQualityPeakBitRate(0, on: player)
                 return
             }
             var activeVideoTrack: VideoTrack?
@@ -364,17 +368,18 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
                 }
             }
             if let foundTrack = activeVideoTrack {
-                let requestedBandwidths = Set(uids.map { $0.intValue })
-                let currentBandwidths = Set(foundTrack.targetQualities?.map { $0.bandwidth } ?? [])
-                guard requestedBandwidths != currentBandwidths else {
-                    if DEBUG_PLAYER_API { PrintUtils.printLog(logText: "[NATIVE] targetQualities: \(uids) already set on active videotrack. Skipping update.") }
-                    return
-                }
                 let qualityCount = foundTrack.qualities.count
                 let matchingQualities = (0..<qualityCount).compactMap { index -> Quality? in
                     guard index < foundTrack.qualities.count else { return nil }
                     let quality = foundTrack.qualities.get(index)
                     return uids.contains(where: { $0.intValue == quality.bandwidth }) ? quality : nil
+                }
+                theView.setTargetQualityPeakBitRate(Double(matchingQualities.map(\.bandwidth).max() ?? 0), on: player)
+                let requestedBandwidths = Set(uids.map { $0.intValue })
+                let currentBandwidths = Set(foundTrack.targetQualities?.map { $0.bandwidth } ?? [])
+                guard requestedBandwidths != currentBandwidths else {
+                    if DEBUG_PLAYER_API { PrintUtils.printLog(logText: "[NATIVE] targetQualities: \(uids) already set on active videotrack. Skipping update.") }
+                    return
                 }
                 foundTrack.targetQualities = matchingQualities.isEmpty ? nil : matchingQualities
                 if DEBUG_PLAYER_API {
@@ -384,6 +389,8 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
                         PrintUtils.printLog(logText: "[NATIVE] targetQualities: \(uids) set on active videotrack. (no match or empty) => no quality restriction.")
                     }
                 }
+            } else {
+                theView.setTargetQualityPeakBitRate(0, on: player)
             }
         }
     }
