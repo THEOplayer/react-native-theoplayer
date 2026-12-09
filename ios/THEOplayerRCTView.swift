@@ -246,6 +246,7 @@ public class THEOplayerRCTView: UIView {
         config.license = self.license
         config.licenseUrl = self.licenseUrl
         config.cmcd = self.playerCmcdConfiguration()
+        config.autoIntegrations = false
         self.player = THEOplayer(configuration: config.build())
         
         self.initAdsIntegration()
