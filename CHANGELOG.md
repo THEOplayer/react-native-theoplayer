@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
+- Fixed an issue that could briefly freeze the app when creating a player on iOS.
 - Fixed an issue on Android where Google IMA used the publisher-provided ID (PPID) instead of the configured session ID.
 
 ## [11.11.0] - 03-12-26
