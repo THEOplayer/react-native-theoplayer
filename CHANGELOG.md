@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 - Fixed an issue on Android where Google IMA used the publisher-provided ID (PPID) instead of the configured session ID.
+- Fixed an issue where `useCachingTaskList` left duplicate cache state listeners behind when a component unmounted or its debug setting changed.
 
 ## [11.11.0] - 03-12-26
 
