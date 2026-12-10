@@ -400,127 +400,127 @@ public class THEOplayerRCTMainEventHandler {
         // PLAY
         if let playListener = self.playListener {
             player.removeEventListener(type: PlayerEventTypes.PLAY, listener: playListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Play listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Play listener detached from THEOplayer") }
         }
         
         // PAUSE
         if let pauseListener = self.pauseListener {
             player.removeEventListener(type: PlayerEventTypes.PAUSE, listener: pauseListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Pause listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Pause listener detached from THEOplayer") }
         }
         
         // SOURCE_CHANGE
         if let sourceChangeListener = self.sourceChangeListener {
             player.removeEventListener(type: PlayerEventTypes.SOURCE_CHANGE, listener: sourceChangeListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] SourceChange listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] SourceChange listener detached from THEOplayer") }
         }
 
         // CURRENT_SOURCE_CHANGE
         if let currentSourceChangeListener = self.currentSourceChangeListener {
             player.removeEventListener(type: PlayerEventTypes.CURRENT_SOURCE_CHANGE, listener: currentSourceChangeListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] CurrentSourceChange listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] CurrentSourceChange listener detached from THEOplayer") }
         }
 
         // LOAD_START
         if let loadStartListener = self.loadStartListener {
             player.removeEventListener(type: PlayerEventTypes.LOAD_START, listener: loadStartListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] LoadStart listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] LoadStart listener detached from THEOplayer") }
         }
         
         // READY_STATE_CHANGE
         if let readyStateChangeListener = self.readyStateChangeListener {
             player.removeEventListener(type: PlayerEventTypes.READY_STATE_CHANGE, listener: readyStateChangeListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ReadyStateChange listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ReadyStateChange listener detached from THEOplayer") }
         }
         
         // DURATION_CHANGE
         if let durationChangeListener = self.durationChangeListener {
             player.removeEventListener(type: PlayerEventTypes.DURATION_CHANGE, listener: durationChangeListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] DurationChange listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] DurationChange listener detached from THEOplayer") }
         }
         
         // VOLUME_CHANGE
         if let volumeChangeListener = self.volumeChangeListener {
             player.removeEventListener(type: PlayerEventTypes.VOLUME_CHANGE, listener: volumeChangeListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] VolumeChange listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] VolumeChange listener detached from THEOplayer") }
         }
         
         // PROGRESS
         if let progressListener = self.progressListener {
             player.removeEventListener(type: PlayerEventTypes.PROGRESS, listener: progressListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Progress listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Progress listener detached from THEOplayer") }
         }
         
         // TIME_UPDATE
         if let timeUpdateListener = self.timeUpdateListener {
             player.removeEventListener(type: PlayerEventTypes.TIME_UPDATE, listener: timeUpdateListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] TimeUpdate listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] TimeUpdate listener detached from THEOplayer") }
         }
         
         // PLAYING
         if let playingListener = self.playingListener {
             player.removeEventListener(type: PlayerEventTypes.PLAYING, listener: playingListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Playing listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Playing listener detached from THEOplayer") }
         }
         
         // SEEKING
         if let seekingListener = self.seekingListener {
             player.removeEventListener(type: PlayerEventTypes.SEEKING, listener: seekingListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Seeking listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Seeking listener detached from THEOplayer") }
         }
         
         // SEEKED
         if let seekedListener = self.seekedListener {
             player.removeEventListener(type: PlayerEventTypes.SEEKED, listener: seekedListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Seeked listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Seeked listener detached from THEOplayer") }
         }
         
         // ENDED
         if let endedListener = self.endedListener {
             player.removeEventListener(type: PlayerEventTypes.ENDED, listener: endedListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Ended listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Ended listener detached from THEOplayer") }
         }
         
         // ERROR
         if let errorListener = self.errorListener {
             player.removeEventListener(type: PlayerEventTypes.ERROR, listener: errorListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Error listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Error listener detached from THEOplayer") }
         }
         
         // CONTENT_PROTECTION_SUCCESS
         if let contentProtectionSuccessListener = self.contentProtectionSuccessListener {
             player.removeEventListener(type: PlayerEventTypes.CONTENT_PROTECTION_SUCCESS, listener: contentProtectionSuccessListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ContentProtectionSuccess listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ContentProtectionSuccess listener detached from THEOplayer") }
         }
         
         // LOADED_DATA
         if let loadedDataListener = self.loadedDataListener {
             player.removeEventListener(type: PlayerEventTypes.LOADED_DATA, listener: loadedDataListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] LoadedData listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] LoadedData listener detached from THEOplayer") }
         }
         
         // LOADED_META_DATA
         if let loadedMetadataListener = self.loadedMetadataListener {
             player.removeEventListener(type: PlayerEventTypes.LOADED_META_DATA, listener: loadedMetadataListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] LoadedMetadata listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] LoadedMetadata listener detached from THEOplayer") }
         }
         
         // RATE_CHANGE
         if let rateChangeListener = self.rateChangeListener {
             player.removeEventListener(type: PlayerEventTypes.RATE_CHANGE, listener: rateChangeListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] RateChange listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] RateChange listener detached from THEOplayer") }
         }
         
         // WAITING
         if let waitingListener = self.waitingListener {
             player.removeEventListener(type: PlayerEventTypes.WAITING, listener: waitingListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Waiting listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Waiting listener detached from THEOplayer") }
         }
         
         // CAN_PLAY
         if let canPlayListener = self.canPlayListener {
             player.removeEventListener(type: PlayerEventTypes.CAN_PLAY, listener: canPlayListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] CanPlay listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] CanPlay listener detached from THEOplayer") }
         }
         
         // DIMENSION CHANGE
@@ -531,13 +531,13 @@ public class THEOplayerRCTMainEventHandler {
         // CONTENT_PROTECTION_ERROR
         if let contentProtectionErrorListener = self.contentProtectionErrorListener {
             player.removeEventListener(type: PlayerEventTypes.CONTENT_PROTECTION_ERROR, listener: contentProtectionErrorListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ContentProtectionError listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ContentProtectionError listener detached from THEOplayer") }
         }
 
         // RESIZE
         if let videoResizeListener = self.videoResizeListener {
           player.removeEventListener(type: PlayerEventTypes.RESIZE, listener: videoResizeListener)
-          if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Resize listener dettached from THEOplayer") }
+          if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] Resize listener detached from THEOplayer") }
         }
     }
 }

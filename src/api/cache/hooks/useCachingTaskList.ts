@@ -22,7 +22,7 @@ export const useCachingTaskList = (debug = false) => {
     return () => {
       MediaCache.removeEventListener(CacheEventType.addtask, taskListChangeListener);
       MediaCache.removeEventListener(CacheEventType.removetask, taskListChangeListener);
-      MediaCache.addEventListener(CacheEventType.statechange, taskListChangeListener);
+      MediaCache.removeEventListener(CacheEventType.statechange, taskListChangeListener);
     };
   }, [debug]);
   return tasks;
