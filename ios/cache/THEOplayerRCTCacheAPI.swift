@@ -87,7 +87,7 @@ class THEOplayerRCTCacheAPI: RCTEventEmitter {
         // STATE_CHANGE
         if let cacheStatusListener = self.cacheStatusListener {
             THEOplayer.cache.removeEventListener(type: CacheEventTypes.STATE_CHANGE, listener: cacheStatusListener)
-            if DEBUG_CACHE_EVENTS { PrintUtils.printLog(logText: "[NATIVE] StateChange listener dettached from THEOplayer.cache") }
+            if DEBUG_CACHE_EVENTS { PrintUtils.printLog(logText: "[NATIVE] StateChange listener detached from THEOplayer.cache") }
         }
 #endif
     }
@@ -126,12 +126,12 @@ class THEOplayerRCTCacheAPI: RCTEventEmitter {
         // STATE_CHANGE
         if let taskStateChangeListener = self.taskStateChangeListeners[task.id] {
             task.removeEventListener(type: CachingTaskEventTypes.STATE_CHANGE, listener: taskStateChangeListener)
-            if DEBUG_CACHE_EVENTS { PrintUtils.printLog(logText: "[NATIVE] StateChange listener dettached from task with id \(task.id)") }
+            if DEBUG_CACHE_EVENTS { PrintUtils.printLog(logText: "[NATIVE] StateChange listener detached from task with id \(task.id)") }
         }
         // PROGRESS
         if let taskProgressListener = self.taskProgressListeners[task.id] {
             task.removeEventListener(type: CachingTaskEventTypes.PROGRESS, listener: taskProgressListener)
-            if DEBUG_CACHE_EVENTS { PrintUtils.printLog(logText: "[NATIVE] Progress listener dettached from task with id \(task.id)") }
+            if DEBUG_CACHE_EVENTS { PrintUtils.printLog(logText: "[NATIVE] Progress listener detached from task with id \(task.id)") }
         }
     }
 #endif

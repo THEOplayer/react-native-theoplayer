@@ -243,7 +243,7 @@ public class THEOplayerRCTPresentationModeManager {
         // PRESENTATION_MODE_CHANGE
         if let presentationModeChangeListener = self.presentationModeChangeListener {
             player.removeEventListener(type: PlayerEventTypes.PRESENTATION_MODE_CHANGE, listener: presentationModeChangeListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] PresentationModeChange listener dettached from THEOplayer") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] PresentationModeChange listener detached from THEOplayer") }
         }
     }
 }
