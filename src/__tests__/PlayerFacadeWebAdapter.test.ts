@@ -24,6 +24,8 @@ function setup(enabled = true) {
     'web/PlayerFacade.ts',
     'web/PlayerFacadeAdsEvents.ts',
     'web/WebMediaSession.ts',
+    'web/WebPresentationModeManager.ts',
+    'web/FullscreenAPI.ts',
     'media/MediaControlWebAdapter.ts',
   ]);
   const stubs = new Proxy(
@@ -46,7 +48,6 @@ function setup(enabled = true) {
         },
     },
   );
-  const api = { PlayerEventType: { DESTROY: 'destroy' }, MediaControlAction: { PLAY: 'play', PAUSE: 'pause' } };
   const modules = new Map<string, object>();
   const load = (file: string): object => {
     const cached = modules.get(file);
@@ -70,6 +71,10 @@ function setup(enabled = true) {
     );
     return exports;
   };
+  const { PresentationMode } = load(
+    path.resolve(root, '../../api/presentation/PresentationMode.ts'),
+  ) as typeof import('../api/presentation/PresentationMode');
+  const api = { PlayerEventType: { DESTROY: 'destroy' }, MediaControlAction: { PLAY: 'play', PAUSE: 'pause' }, PresentationMode };
   const { THEOplayerWebAdapter } = load(path.join(root, 'THEOplayerWebAdapter.ts')) as typeof import('../internal/adapter/THEOplayerWebAdapter');
   const listeners = new Map<string, Set<(event: unknown) => void>>();
   const content = {
@@ -78,6 +83,12 @@ function setup(enabled = true) {
     playbackRate: 1,
     paused: false,
     calls: [] as string[],
+    presentation: {
+      addEventListener: () => undefined,
+      requestMode(mode: string) {
+        content.calls.push(mode);
+      },
+    },
     ads: { playing: false, addEventListener: () => undefined, removeEventListener: () => undefined },
     addEventListener(types: string | string[], listener: (event: unknown) => void) {
       for (const type of typeof types === 'string' ? [types] : types) {
@@ -106,8 +117,21 @@ function setup(enabled = true) {
   };
   const adapter = new THEOplayerWebAdapter(content as unknown as ChromelessPlayer, { usePlayerFacade: enabled });
   const facade = adapter.nativeHandle as PlayerFacade;
-  return { adapter, facade, content, session, actions };
+  return { adapter, facade, content, session, actions, PresentationMode };
 }
+
+test('disabling PiP blocks player PiP requests without blocking fullscreen', () => {
+  const { adapter, content, PresentationMode } = setup();
+  assert.equal(adapter.pipConfiguration.enabled, true);
+  adapter.presentationMode = PresentationMode.pip;
+  adapter.pipConfiguration = { enabled: false, startsAutomatically: true };
+  adapter.presentationMode = PresentationMode.pip;
+  adapter.presentationMode = PresentationMode.fullscreen;
+  adapter.pipConfiguration = {};
+  adapter.presentationMode = PresentationMode.pip;
+  assert.deepEqual(content.calls, ['native-picture-in-picture', 'fullscreen', 'native-picture-in-picture']);
+  adapter.destroy();
+});
 
 for (const enabled of [false, true]) {
   test(`external playback assignments are ignored on Web (facade=${enabled})`, () => {

@@ -266,6 +266,7 @@ class THEOplayerRCTPlayerAPI: NSObject, RCTBridgeModule {
 
     private func parsePipConfig(configDict: NSDictionary) -> PipConfig {
         var pipConfig = PipConfig()
+        pipConfig.enabled = configDict["enabled"] as? Bool ?? true
         pipConfig.canStartPictureInPictureAutomaticallyFromInline = configDict["startsAutomatically"] as? Bool ?? false
         pipConfig.retainPresentationModeOnSourceChange = configDict["retainPipOnSourceChange"] as? Bool ?? false
         return pipConfig
