@@ -65,7 +65,7 @@ class THEOplayerRCTPipControlsManager: NSObject {
         builder.retainPresentationModeOnSourceChange = false
         builder.requiresLinearPlayback = self.isLive || self.inAd
 #if os(iOS)
-        builder.nativePictureInPicture = true
+        builder.nativePictureInPicture = self.view?.pipConfig.canStartPictureInPictureAutomaticallyFromInline ?? false
         builder.canStartPictureInPictureAutomaticallyFromInline = self.view?.pipConfig.canStartPictureInPictureAutomaticallyFromInline ?? false
         builder.retainPresentationModeOnSourceChange = self.view?.pipConfig.retainPresentationModeOnSourceChange ?? false
 #endif
