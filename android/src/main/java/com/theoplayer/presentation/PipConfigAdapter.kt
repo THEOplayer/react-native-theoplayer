@@ -5,6 +5,7 @@ import com.facebook.react.bridge.ReadableMap
 object PipConfigAdapter {
 
   private const val PROP_AUTO = "startsAutomatically"
+  private const val PROP_ENABLED = "enabled"
   private const val PROP_REPARENT = "reparentPip"
 
   fun fromProps(configProps: ReadableMap?): PipConfig {
@@ -14,7 +15,10 @@ object PipConfigAdapter {
       else false,
       startsAutomatically = if (configProps?.hasKey(PROP_AUTO) == true)
         configProps.getBoolean(PROP_AUTO)
-      else false
+      else false,
+      enabled = if (configProps?.hasKey(PROP_ENABLED) == true && !configProps.isNull(PROP_ENABLED))
+        configProps.getBoolean(PROP_ENABLED)
+      else true
     )
   }
 }

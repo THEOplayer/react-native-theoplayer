@@ -13,5 +13,12 @@ data class PipConfig(
    *
    * @defaultValue `false`
    */
-  val startsAutomatically: Boolean? = false
+  val startsAutomatically: Boolean? = false,
+
+  /**
+   * Whether the player can enter Picture in Picture.
+   *
+   * @defaultValue `true`
+   */
+  val enabled: Boolean = true
 )

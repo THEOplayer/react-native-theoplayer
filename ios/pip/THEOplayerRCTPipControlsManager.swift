@@ -51,8 +51,10 @@ class THEOplayerRCTPipControlsManager: NSObject {
     func updatePipControls() {
         if let player = self.player,
            let pip = player.pip,
-           let pipConfig = self.view?.pipConfig {
+           let view = self.view {
+            let pipConfig = view.pipConfig
             pip.configure(configuration: self.newPipConfiguration())
+            view.initPip()
             if DEBUG_PIPCONTROLS { PrintUtils.printLog(logText: "[NATIVE] Pip controls updated for \(self.isLive ? "LIVE" : "VOD"), \(self.inAd ? "AD IS PLAYING" : "NO AD PLAYING")") }
             if DEBUG_PIPCONTROLS { PrintUtils.printLog(logText: "requiresLinearPlayback = \(self.isLive || self.inAd)") }
             if DEBUG_PIPCONTROLS { PrintUtils.printLog(logText: "canStartPictureInPictureAutomaticallyFromInline = \(pipConfig.canStartPictureInPictureAutomaticallyFromInline)") }
@@ -65,7 +67,7 @@ class THEOplayerRCTPipControlsManager: NSObject {
         builder.retainPresentationModeOnSourceChange = false
         builder.requiresLinearPlayback = self.isLive || self.inAd
 #if os(iOS)
-        builder.nativePictureInPicture = true
+        builder.nativePictureInPicture = self.view?.pipConfig.enabled ?? true
         builder.canStartPictureInPictureAutomaticallyFromInline = self.view?.pipConfig.canStartPictureInPictureAutomaticallyFromInline ?? false
         builder.retainPresentationModeOnSourceChange = self.view?.pipConfig.retainPresentationModeOnSourceChange ?? false
 #endif

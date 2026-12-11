@@ -348,6 +348,9 @@ export class THEOplayerAdapter extends DefaultEventDispatcher<PlayerEventMap> im
   }
 
   set presentationMode(presentationMode: PresentationMode) {
+    if (presentationMode === PresentationMode.pip && this._state.pipConfig.enabled === false) {
+      return;
+    }
     this._state.presentationMode = presentationMode;
     NativePlayerModule.setPresentationMode(this._view.nativeHandle, presentationMode);
   }
