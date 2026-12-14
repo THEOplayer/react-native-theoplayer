@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Added
+
+- Added a Picture-in-Picture setting that prevents the player from entering PiP, including when backgrounding fullscreen playback on iOS.
+
 ### Fixed
 
 - Fixed an issue that could briefly freeze the app when creating a player on iOS.

@@ -18,7 +18,7 @@ export class DefaultNativePlayerState extends DefaultTextTrackState implements N
   paused = true;
   seekable: TimeRange[] = [];
   buffered: TimeRange[] = [];
-  pipConfig: PiPConfiguration = { startsAutomatically: false };
+  pipConfig: PiPConfiguration = { enabled: true, startsAutomatically: false };
   backgroundAudioConfig: BackgroundAudioConfiguration = { enabled: false };
   presentationMode: PresentationMode = PresentationMode.inline;
   muted = false;

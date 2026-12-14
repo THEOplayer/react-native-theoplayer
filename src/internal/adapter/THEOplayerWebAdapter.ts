@@ -48,6 +48,7 @@ const defaultBackgroundAudioConfiguration: BackgroundAudioConfiguration = {
 };
 
 const defaultPipConfiguration: PiPConfiguration = {
+  enabled: true,
   startsAutomatically: false,
 };
 
@@ -253,6 +254,9 @@ export class THEOplayerWebAdapter extends DefaultEventDispatcher<PlayerEventMap>
   }
 
   set presentationMode(presentationMode: PresentationMode) {
+    if (presentationMode === PresentationMode.pip && this._pipConfiguration.enabled === false) {
+      return;
+    }
     this._presentationModeManager.presentationMode = presentationMode;
   }
 
