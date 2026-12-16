@@ -124,19 +124,19 @@ class THEOplayerRCTTextTrackEventHandler {
         // ADD_TRACK
         if let addTrackListener = self.addTrackListener {
             player.textTracks.removeEventListener(type: TextTrackListEventTypes.ADD_TRACK, listener: addTrackListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] AddTrack listener dettached from THEOplayer textTrack list") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] AddTrack listener detached from THEOplayer textTrack list") }
         }
         
         // REMOVE_TRACK
         if let removeTrackListener = self.removeTrackListener {
             player.textTracks.removeEventListener(type: TextTrackListEventTypes.REMOVE_TRACK, listener: removeTrackListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] RemoveTrack listener dettached from THEOplayer textTrack list") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] RemoveTrack listener detached from THEOplayer textTrack list") }
         }
         
         // CHANGE
         if let changeTrackListener = self.changeTrackListener {
             player.textTracks.removeEventListener(type: TextTrackListEventTypes.CHANGE, listener: changeTrackListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ChangeTrack listener dettached from THEOplayer textTrack list") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ChangeTrack listener detached from THEOplayer textTrack list") }
         }
         
         // ADD_CUE, REMOVE_CUE, ENTER_CUE, EXIT_CUE

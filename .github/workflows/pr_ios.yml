@@ -77,10 +77,6 @@ jobs:
           restore-keys: |
             pods-${{ runner.os }}-${{ runner.arch }}-${{ matrix.xcode_version }}-
 
-      - name: Run patch scripts
-        working-directory: e2e
-        run: bash ./scripts/patch_ios_podspec.sh
-
       - name: Run npm install
         run: |
           npm i -g corepack

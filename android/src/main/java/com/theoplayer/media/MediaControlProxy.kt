@@ -348,7 +348,7 @@ class MediaControlProxy : PlaybackCallback, QueueNavigator {
   }
 
   override fun onSkipToPrevious(player: Player) {
-    // Check if an external handler is registered for the MEDIA_NEXT keycode, and invoke it if so
+    // Check if an external handler is registered for the MEDIA_PREVIOUS keycode, and invoke it if so
     if (invokeHandler(MediaControlAction.SKIP_TO_PREVIOUS)) return
 
     // Check if we need to treat a MEDIA_PREVIOUS keycode as a MEDIA_REWIND

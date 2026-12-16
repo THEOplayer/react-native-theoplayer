@@ -170,37 +170,37 @@ class THEOplayerRCTMediaTrackEventHandler {
         // AUDIO ADD_TRACK
         if let audioAddTrackListener = self.audioAddTrackListener {
             player.audioTracks.removeEventListener(type: AudioTrackListEventTypes.ADD_TRACK, listener: audioAddTrackListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] AddTrack listener dettached from THEOplayer audioTrack list") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] AddTrack listener detached from THEOplayer audioTrack list") }
         }
         
         // AUDIO REMOVE_TRACK
         if let audioRemoveTrackListener = self.audioRemoveTrackListener {
             player.audioTracks.removeEventListener(type: AudioTrackListEventTypes.REMOVE_TRACK, listener: audioRemoveTrackListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] RemoveTrack listener dettached from THEOplayer audioTrack list") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] RemoveTrack listener detached from THEOplayer audioTrack list") }
         }
         
         // AUDIO CHANGE
         if let audioChangeTrackListener = self.audioChangeTrackListener {
             player.audioTracks.removeEventListener(type: AudioTrackListEventTypes.CHANGE, listener: audioChangeTrackListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ChangeTrack listener dettached from THEOplayer audioTrack list") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ChangeTrack listener detached from THEOplayer audioTrack list") }
         }
         
         // VIDEO ADD_TRACK
         if let videoAddTrackListener = self.videoAddTrackListener {
             player.videoTracks.removeEventListener(type: VideoTrackListEventTypes.ADD_TRACK, listener: videoAddTrackListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] AddTrack listener dettached from THEOplayer videoTrack list") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] AddTrack listener detached from THEOplayer videoTrack list") }
         }
         
         // VIDEO REMOVE_TRACK
         if let videoRemoveTrackListener = self.videoRemoveTrackListener {
             player.videoTracks.removeEventListener(type: VideoTrackListEventTypes.REMOVE_TRACK, listener: videoRemoveTrackListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] RemoveTrack listener dettached from THEOplayer videoTrack list") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] RemoveTrack listener detached from THEOplayer videoTrack list") }
         }
         
         // VIDEO CHANGE
         if let videoChangeTrackListener = self.videoChangeTrackListener {
             player.videoTracks.removeEventListener(type: VideoTrackListEventTypes.CHANGE, listener: videoChangeTrackListener)
-            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ChangeTrack listener dettached from THEOplayer videoTrack list") }
+            if DEBUG_EVENTHANDLER { PrintUtils.printLog(logText: "[NATIVE] ChangeTrack listener detached from THEOplayer videoTrack list") }
         }
         
         // QUALITY CHANGE - AUDIO

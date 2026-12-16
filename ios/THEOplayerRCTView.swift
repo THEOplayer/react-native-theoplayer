@@ -53,6 +53,7 @@ public class THEOplayerRCTView: UIView {
     var uiConfig = UIConfig()
     var theoliveConfig = THEOliveConfig()
     var cmcdConfig = CmcdConfig()
+    var peakBitRateConfig = PeakBitRateConfig()
     
     public var bypassDropInstanceOnReactLifecycle = false // controls superView detaching behaviour
     
@@ -245,6 +246,7 @@ public class THEOplayerRCTView: UIView {
         config.license = self.license
         config.licenseUrl = self.licenseUrl
         config.cmcd = self.playerCmcdConfiguration()
+        config.autoIntegrations = false
         self.player = THEOplayer(configuration: config.build())
         
         self.initAdsIntegration()

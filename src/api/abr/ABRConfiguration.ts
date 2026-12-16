@@ -122,6 +122,7 @@ export interface ABRConfiguration {
    * 
    * @remarks
    * <br/> - On native iOS/tvOS with Millicast streams, this only applies once during connection establishment; make sure to set it before you start playback.
+   * <br/> - On iOS/tvOS, a lower cap derived from the player's `targetVideoQuality` takes precedence while it is set.
    */
   preferredPeakBitRate?: number;
 

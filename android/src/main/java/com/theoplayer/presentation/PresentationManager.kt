@@ -148,6 +148,7 @@ class PresentationManager(
       }
 
       PresentationMode.PICTURE_IN_PICTURE -> {
+        if (!pipConfig.enabled) return
         setFullscreen(false)
         enterPip()
       }

@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [11.12.0] - 16-12-26
+
+### Added
+
+- Added a Picture-in-Picture setting that prevents the player from entering PiP, including when backgrounding fullscreen playback on iOS.
+
+### Fixed
+
+- Fixed an issue that could briefly freeze the app when creating a player on iOS.
+- Fixed an issue on Android where Google IMA used the publisher-provided ID (PPID) instead of the configured session ID.
+- Fixed an issue where `useCachingTaskList` left duplicate cache state listeners behind when a component unmounted or its debug setting changed.
+
 ## [11.11.0] - 03-12-26
 
 ### Added
@@ -17,6 +29,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 
 - Raised the minimum supported THEOplayer SDK version to 11.17.0 on all platforms.
+- Changed `targetVideoQuality` on iOS and tvOS so HLS streams stay at or below the highest selected quality when possible.
 
 ### Deprecated
 
@@ -24,8 +37,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
+- Fixed an issue on iOS and tvOS where CocoaPods did not find `react-native-theoplayer.json` in monorepos or with isolated package installs, such as pnpm or Bun.
 - Fixed an issue on Web where THEOads image overlays blocked the UI controls in fullscreen.
 - Fixed an issue on Web where the media session position stopped updating and an error was thrown while casting.
+- Fixed an issue on iOS where `currentProgramDateTime` reported `0` instead of `undefined` when no program date time was available.
 
 ## [11.10.0] - 19-11-26
 
@@ -151,6 +166,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 - Fixed an issue on Android where `GoogleImaConfiguration.sessionId` was not properly passed.
+  Correction: This fix did not ship in 11.3.0.
 
 ## [11.2.1] - 26-06-09
 
