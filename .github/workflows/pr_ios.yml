@@ -30,19 +30,20 @@ jobs:
   build:
     needs: changes
     if: needs.changes.outputs.ios == 'true' && github.event.pull_request.draft == false
-    # Temporarily compare against the previous Xcode 26 toolchain.
-    runs-on: macos-15
+    runs-on: xcode-27
+    env:
+      SIMULATOR_OS_VERSION: '27.2'
     strategy:
       fail-fast: false
       matrix:
-        xcode_version: [ '26.2.0' ]
+        xcode_version: [ '27.1.0' ]
         platform: [iOS, tvOS]
         include:
           - platform: iOS
             simulator: iPhone 17
             scheme: ReactNativeTHEOplayer
           - platform: tvOS
-            simulator: Apple TV 4K (3rd generation)
+            simulator: Apple TV 4K (4th generation)
             scheme: ReactNativeTHEOplayer-tvOS
     name: Build for ${{ matrix.platform }}
 
@@ -100,7 +101,7 @@ jobs:
         with:
           model: ${{ matrix.simulator }}
           os: ${{ matrix.platform }}
-          os_version: '26.2'
+          os_version: ${{ env.SIMULATOR_OS_VERSION }}
           wait_for_boot: true
           shutdown_after_job: ${{ matrix.platform != 'tvOS' }}
 
@@ -122,7 +123,7 @@ jobs:
         run: >-
           npm run test:e2e:${{ matrix.platform == 'iOS' && 'ios' || 'tvos' }} -- --markdown
           --buildCmd 'npx react-native run-ios --terminal bash
-          --scheme "${{ matrix.scheme }}" --simulator "${{ matrix.simulator }} (26.2)"'
+          --scheme "${{ matrix.scheme }}" --simulator "${{ matrix.simulator }} (${{ env.SIMULATOR_OS_VERSION }})"'
 
       - name: Summarize results
         working-directory: e2e
