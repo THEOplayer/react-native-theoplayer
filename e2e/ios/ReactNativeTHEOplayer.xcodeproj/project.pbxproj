@@ -22,6 +22,8 @@
 		A12700000000000000000004 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12700000000000000000006 /* SceneDelegate.swift */; };
 		A86600000000000000000001 /* AdAdapterCustomDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A86600000000000000000003 /* AdAdapterCustomDataTests.swift */; };
 		A86600000000000000000002 /* AdAdapterCustomDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A86600000000000000000003 /* AdAdapterCustomDataTests.swift */; };
+		A86600000000000000000004 /* THEOplayerRCTViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A86600000000000000000006 /* THEOplayerRCTViewTests.swift */; };
+		A86600000000000000000005 /* THEOplayerRCTViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A86600000000000000000006 /* THEOplayerRCTViewTests.swift */; };
 		AE6ABFFFFD475BB0764F24E9 /* libPods-ReactNativeTHEOplayer-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B448FE3678FF188E268421DA /* libPods-ReactNativeTHEOplayer-tvOS.a */; };
 		DC6595BC1C39D39B157BFA59 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7740B1311B6C85C9C1C70CE2 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -66,6 +68,7 @@
 		A12700000000000000000006 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = ReactNativeTHEOplayer/SceneDelegate.swift; sourceTree = "<group>"; };
 		A71FB40C8D9B46D5A8717B48 /* Pods-ReactNativeTHEOplayer-tvOSTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ReactNativeTHEOplayer-tvOSTests.release.xcconfig"; path = "Target Support Files/Pods-ReactNativeTHEOplayer-tvOSTests/Pods-ReactNativeTHEOplayer-tvOSTests.release.xcconfig"; sourceTree = "<group>"; };
 		A86600000000000000000003 /* AdAdapterCustomDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdAdapterCustomDataTests.swift; sourceTree = "<group>"; };
+		A86600000000000000000006 /* THEOplayerRCTViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = THEOplayerRCTViewTests.swift; sourceTree = "<group>"; };
 		B448FE3678FF188E268421DA /* libPods-ReactNativeTHEOplayer-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ReactNativeTHEOplayer-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D0EDB9F4F93F952693D5355E /* Pods-ReactNativeTHEOplayer-tvOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ReactNativeTHEOplayer-tvOS.debug.xcconfig"; path = "Target Support Files/Pods-ReactNativeTHEOplayer-tvOS/Pods-ReactNativeTHEOplayer-tvOS.debug.xcconfig"; sourceTree = "<group>"; };
 		D8DECA9A9A2D37A6865C8B1F /* Pods-ReactNativeTHEOplayerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ReactNativeTHEOplayerTests.debug.xcconfig"; path = "Target Support Files/Pods-ReactNativeTHEOplayerTests/Pods-ReactNativeTHEOplayerTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -116,6 +119,7 @@
 			isa = PBXGroup;
 			children = (
 				A86600000000000000000003 /* AdAdapterCustomDataTests.swift */,
+				A86600000000000000000006 /* THEOplayerRCTViewTests.swift */,
 				008F07F21AC5B25A0029DE68 /* main.jsbundle */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -665,6 +669,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A86600000000000000000001 /* AdAdapterCustomDataTests.swift in Sources */,
+				A86600000000000000000004 /* THEOplayerRCTViewTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -693,6 +698,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A86600000000000000000002 /* AdAdapterCustomDataTests.swift in Sources */,
+				A86600000000000000000005 /* THEOplayerRCTViewTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
