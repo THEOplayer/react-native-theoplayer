@@ -327,6 +327,11 @@ public class THEOplayerRCTView: UIView {
     
     @objc(setConfig:)
     func setConfig(configDict: NSDictionary) {
+        guard self.player == nil else {
+            PrintUtils.printLog(logText: "[NATIVE] Warning: Ignoring config update because the player is already initialized.")
+            return
+        }
+
         // store license info
         self.license = configDict["license"] as? String
         self.licenseUrl = configDict["licenseUrl"] as? String
