@@ -90,7 +90,6 @@ class PlayerModule(context: ReactApplicationContext) : ReactContextBaseJavaModul
   @ReactMethod
   fun setAutoplay(tag: Int, autoplay: Boolean) {
     viewResolver.resolveViewByTag(tag) { view: ReactTHEOplayerView? ->
-      // Setting autoplay resumes a paused player, so skip unchanged values (same as iOS)
       view?.player?.let {
         if (it.isAutoplay != autoplay) {
           it.isAutoplay = autoplay
